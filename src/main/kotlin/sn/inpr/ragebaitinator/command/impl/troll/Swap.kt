@@ -17,13 +17,15 @@ import sn.inpr.ragebaitinator.type.RbPlayer
     description = "Swaps two players' locations (and inventories if you want to)",
 )
 class Swap : BaseTroll() {
-    private val other = required<Targets>("Player")
+    override val canUseMultiTarget: Boolean = false
+
+    private val other = required<Targets>("Second Player")
     private val swapInventories = param<Boolean>("Swap Inventories", "Whether or not to swap the players' inventories", default = false)
 
     override val syntax = withTarget(other, swapInventories)
 
     override fun init(sender: CommandSender, target: RbPlayer, args: Args): Placeholders {
-        val target2: RbPlayer = args.getOrNull(other)?.first() ?: return language.playerNotFound.placeholders()
+        val target2 = args.getOrNull(other)?.first() ?: return language.playerNotFound.placeholders()
         val swapInventories: Boolean = args[swapInventories]
         val targetLocation = target.location
         target.teleport(target2.location)
@@ -33,7 +35,7 @@ class Swap : BaseTroll() {
             target.contents = target2.contents
             target2.contents = contents
         }
-        return placeholdersOr("init", "%prefix% %c1%%playerA% %c2%and %c1%%playerB% %c2%have swapped places")
+        return placeholdersOr("init", "%prefix% %c1%%playerA% %c2%and %c1%%playerB% %c2%have swapped places", target)
             .put("playerA", target.name)
             .put("playerB", target2.name)
     }

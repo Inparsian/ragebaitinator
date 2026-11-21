@@ -143,6 +143,8 @@ abstract class BaseCommand {
 abstract class BaseTroll : BaseCommand() {
     /** The player (or players) a troll is used on. It's the first argument of every troll */
     protected val targetParam = required<Targets>("")
+    /** Whether multi-target selectors can be used */
+    protected open val canUseMultiTarget: Boolean = true
 
     override val syntax: List<Parameter<*>> = listOf(targetParam)
 
@@ -154,25 +156,36 @@ abstract class BaseTroll : BaseCommand() {
 
     open fun init(sender: CommandSender, target: RbPlayer, args: Args): Placeholders? = null
 
+    protected fun pass(sender: CommandSender, target: RbPlayer): Boolean {
+        if (target.isImmune(this)) {
+            val placeholders = placeholdersOr("immune", "%prefix% &c%player% is immune to %command%!", target)
+                .put("command", this.info.name)
+            send(sender, target, placeholders)
+            return false
+        }
+
+        val firstFailure = conditions(target)?.list?.firstOrNull { !it.predicate }
+        if (firstFailure != null) {
+            val placeholders = placeholdersOr("conditionsFail", "%prefix% &c%message%")
+                .put("message", firstFailure.text)
+            send(sender, target, placeholders)
+            return false
+        }
+
+        return true
+    }
+
     override fun process(sender: CommandSender, command: Command, label: String, args: Args) {
         val allTargets = syntax.filter { !it.optional }.filterIsInstance<Param<Targets>>().map { args.getOrNull(it) }
         if (allTargets.all { it != null }) {
             val allTargets = allTargets.map { it!! } // ugh
-            allTargets.forEach { targets -> targets.forEach { target ->
-                if (target.isImmune(this)) {
-                    val placeholders = placeholdersOr("immune", "%prefix% &c%player% is immune to %command%!", target)
-                        .put("command", this.info.name)
-                    send(sender, target, placeholders)
-                    return
-                }
+            if (!canUseMultiTarget && allTargets.any { targets -> targets.size > 1 }) {
+                send(sender, Placeholders(language.multiplePlayers))
+                return
+            }
 
-                val firstFailure = conditions(target)?.list?.firstOrNull { !it.predicate }
-                if (firstFailure != null) {
-                    val placeholders = placeholdersOr("conditionsFail", "%prefix% &c%message%")
-                        .put("message", firstFailure.text)
-                    send(sender, target, placeholders)
-                    return
-                }
+            allTargets.forEach { targets -> targets.forEach { target ->
+                if (!pass(sender, target)) return@forEach
             }}
 
             allTargets.first().forEach { target ->
@@ -215,34 +228,25 @@ abstract class BaseToggleTroll : BaseTroll() {
     open fun deinit(sender: CommandSender, target: RbPlayer): Placeholders? = null
 
     override fun process(sender: CommandSender, command: Command, label: String, args: Args) {
-        val targets = args.getOrNull(targetParam)
-        if (targets != null) {
-            targets.forEach { target ->
-                if (target.isImmune(this)) {
-                    val placeholders = placeholdersOr("immune", "%prefix% &c%player% is immune to %command%!", target)
-                        .put("command", this.info.name)
-                    send(sender, target, placeholders)
-                    removePlayer(target, RemoveReason.IMMUNE)
-                    return
+        val allTargets = syntax.filter { !it.optional }.filterIsInstance<Param<Targets>>().map { args.getOrNull(it) }
+        if (allTargets.all { it != null }) {
+            val allTargets = allTargets.map { it!! } // ugh
+            if (!canUseMultiTarget && allTargets.any { targets -> targets.size > 1 }) {
+                send(sender, Placeholders(language.multiplePlayers))
+                return
+            }
+
+            allTargets.forEach { targets -> targets.forEach { target ->
+                if (!pass(sender, target))
+                    return@forEach
+
+                for (incompatibleTroll in this.info.incompatible.filter { this.info.name != it }) {
+                    val troll = CommandManager.getCommand(incompatibleTroll)
+                    (troll as? BaseToggleTroll)?.removePlayer(target, RemoveReason.INCOMPATIBLE)
                 }
+            } }
 
-                val firstFailure = conditions(target)?.list?.firstOrNull { !it.predicate }
-                if (firstFailure != null) {
-                    val placeholders = placeholdersOr("conditionsFail", "%prefix% &c%message%")
-                        .put("message", firstFailure.text)
-                    send(sender, target, placeholders)
-                    return
-                }
-
-                for (incompatibleTroll in this.info.incompatible) {
-                    if (this.info.name == incompatibleTroll)
-                        continue
-
-                    val instance = CommandManager.getCommand(incompatibleTroll)
-                    if (instance is BaseToggleTroll)
-                        instance.removePlayer(target, RemoveReason.INCOMPATIBLE)
-                }
-
+            allTargets.first().forEach { target ->
                 val had = this.hasPlayer(target)
                 if (!had) setPlayer(target)
                 val message = if (had) deinit(sender, target) else init(sender, target, args)

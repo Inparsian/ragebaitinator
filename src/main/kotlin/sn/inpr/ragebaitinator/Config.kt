@@ -61,4 +61,5 @@ class LanguageConfig(fileName: String?) : Config(fileName) {
     val mustBeAPlayer: String get() = stringOr("mustBeAPlayer", "%prefix% &cYou must be a player to use this command")
     val bothFalse: String get() = stringOr("bothFalse", "%prefix% &cBoth options cannot be false")
     val playerNotFound: String get() = stringOr("noPlayersFound", "%prefix% &cPlayer(s) not found")
+    val multiplePlayers: String get() = stringOr("multiplePlayers", "%prefix% &cYou can not use a selector that targets multiple players")
 }
