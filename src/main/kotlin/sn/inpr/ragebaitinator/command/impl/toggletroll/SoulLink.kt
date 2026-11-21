@@ -32,7 +32,7 @@ class SoulLink : BaseToggleTroll(), PlayerDeathSubscriber, EntityDamageSubscribe
 
     override val canUseMultiTarget: Boolean = false
 
-    private val other = required<Targets>("Second Player")
+    private val other = required<Targets>("Player", "The second player.")
 
     override val syntax = withTarget(other)
 
@@ -42,6 +42,8 @@ class SoulLink : BaseToggleTroll(), PlayerDeathSubscriber, EntityDamageSubscribe
 
     override fun init(sender: CommandSender, target: RbPlayer, args: Args): Placeholders {
         val target2 = args.getOrNull(other)?.first() ?: return language.playerNotFound.placeholders()
+        if (target == target2)
+            return language.samePlayers.placeholders()
         setField(target, FIELD_NAME, target2)
         setPlayer(target2)
         setField(target2, FIELD_NAME, target)

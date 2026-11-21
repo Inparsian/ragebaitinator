@@ -62,4 +62,5 @@ class LanguageConfig(fileName: String?) : Config(fileName) {
     val bothFalse: String get() = stringOr("bothFalse", "%prefix% &cBoth options cannot be false")
     val playerNotFound: String get() = stringOr("noPlayersFound", "%prefix% &cPlayer(s) not found")
     val multiplePlayers: String get() = stringOr("multiplePlayers", "%prefix% &cYou can not use a selector that targets multiple players")
+    val samePlayers: String get() = stringOr("samePlayers", "%prefix% &cThe two targeted players can not be the same")
 }
