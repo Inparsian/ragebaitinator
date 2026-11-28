@@ -25,13 +25,10 @@ class Spoiled : BaseToggleTroll(), PlayerItemConsumeSubscriber {
     override val syntax = withTarget(persistent)
 
     override fun init(sender: CommandSender, target: RbPlayer, args: Args): Placeholders {
-        val persistent = args[persistent]
-        if (persistent)
-            addFlag(target, "persistent")
-
+        addFlagsIf(target, args[persistent] to "persistent")
+        val nextStart = if (args[persistent]) "Every" else "The next"
         return placeholdersOr("init", "%prefix% %c2%%^next% food %c1%%player% %c2%eats will now be spoiled", target)
-            .put("next", if (persistent) "every" else "the next")
-            .put("^next", if (persistent) "Every" else "The next")
+            .put("next", nextStart.lowercase()).put("^next", nextStart)
     }
 
     override fun deinit(sender: CommandSender, target: RbPlayer): Placeholders

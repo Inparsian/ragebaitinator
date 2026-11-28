@@ -34,7 +34,7 @@ class Midas : BaseToggleTroll(), PlayerMoveSubscriber {
     private val gold = Material.GOLD_BLOCK.createBlockData()
 
     override fun init(sender: CommandSender, target: RbPlayer, args: Args): Placeholders {
-        if (args[local]) addFlag(target, "local")
+        addFlagsIf(target, args[local] to "local")
         setField(target, "trail", linkedSetOf<Block>())
         return placeholdersOr("init", "%prefix% %c2%The ground beneath %c1%%player% %c2%now turns to gold", target)
     }

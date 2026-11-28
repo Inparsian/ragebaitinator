@@ -31,7 +31,7 @@ class Exorcist : BaseToggleTroll() {
     override val syntax = withTarget(local)
 
     override fun init(sender: CommandSender, target: RbPlayer, args: Args): Placeholders {
-        if (args[local]) addFlag(target, "local")
+        addFlagsIf(target, args[local] to "local")
 
         setTaskRandomTimer(target, {
             for (entity in target.nearbyEntities(64.0)) {

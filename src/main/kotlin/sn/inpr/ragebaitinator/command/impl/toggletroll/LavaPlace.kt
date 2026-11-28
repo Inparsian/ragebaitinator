@@ -23,11 +23,10 @@ class LavaPlace : BaseLavaTroll(), BlockPlaceSubscriber {
     override val syntax = withTarget(persistent)
 
     override fun init(sender: CommandSender, target: RbPlayer, args: Args): Placeholders {
-        addPersistentFlag(target, args[persistent])
-        val persistent = hasFlag(target, "persistent")
+        addFlagsIf(target, args[persistent] to "persistent")
+        val nextStart = if (args[persistent]) "Every" else "The next"
         return placeholdersOr("init", "%prefix% %c2%%^next% block %c1%%player% %c2%places will now turn into lava", target)
-            .put("next", if (persistent) "every" else "the next")
-            .put("^next", if (persistent) "Every" else "The next")
+            .put("next", nextStart.lowercase()).put("^next", nextStart)
     }
 
     override fun deinit(sender: CommandSender, target: RbPlayer): Placeholders

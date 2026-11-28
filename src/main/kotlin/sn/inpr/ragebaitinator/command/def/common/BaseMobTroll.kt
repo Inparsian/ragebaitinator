@@ -44,7 +44,7 @@ abstract class BaseSpawnMobTroll : BaseMobTroll() {
             ?: return errPlaceholdersOr("invalidMob", "%prefix% &c'%type%' is not a valid mob.", target)
                 .put("type", type)
         setField(target, "type", entityType)
-        if (persistent) addFlag(target, "persistent")
+        addFlagsIf(target, persistent to "persistent")
         return null
     }
 

@@ -42,8 +42,7 @@ class Crumble : BaseToggleTroll() {
     }
 
     override fun init(sender: CommandSender, target: RbPlayer, args: Args): Placeholders {
-        if (args[local]) addFlag(target, "local")
-
+        addFlagsIf(target, args[local] to "local")
         setField(target, "blocks", mutableListOf<CrumbleState>())
 
         setTaskTimer(target, {

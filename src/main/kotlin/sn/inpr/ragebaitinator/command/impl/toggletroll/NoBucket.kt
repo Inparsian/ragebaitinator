@@ -33,8 +33,7 @@ class NoBucket : BaseToggleTroll(), PlayerBucketEmptySubscriber, PlayerBucketFil
         return if (!empty && !fill) {
             errPlaceholders(language.bothFalse, target)
         } else {
-            if (empty) addFlag(target, "empty")
-            if (fill) addFlag(target, "fill")
+            addFlagsIf(target, empty to "empty", fill to "fill")
             placeholdersOr("init", "%prefix% %c1%%player% %c2%is no longer able to use buckets", target)
         }
     }

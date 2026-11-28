@@ -19,11 +19,6 @@ abstract class BaseLavaTroll : BaseToggleTroll() {
         const val LAVA_LIFETIME_TICKS = 200L
     }
 
-    fun addPersistentFlag(target: RbPlayer, persistent: Boolean) {
-        if (persistent)
-            addFlag(target, "persistent")
-    }
-
     fun lavafy(player: RbPlayer, block: Block) {
         if (!hasPlayer(player))
             return

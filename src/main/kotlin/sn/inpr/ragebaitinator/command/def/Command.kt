@@ -319,6 +319,12 @@ abstract class BaseToggleTroll : BaseTroll() {
     fun removeFlag(player: RbPlayer, flag: String): Boolean = removeField(player, flag)
     fun removeFlag(uuid: UUID, flag: String): Boolean = removeField(uuid, flag)
 
+    // utils
+    fun addFlagsIf(player: RbPlayer, vararg flags: Pair<Boolean, String>) {
+        for ([_, flag] in flags.filter { [predicate] -> predicate })
+            addFlag(player, flag)
+    }
+
     open fun onRemovePlayer(player: RbPlayer, reason: RemoveReason) {}
 
     fun hasTask(player: RbPlayer, key: String = "default"): Boolean = tasks[player]?.containsKey(key) ?: false

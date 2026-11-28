@@ -65,9 +65,7 @@ class Radiation : BaseToggleTroll() {
     }
 
     override fun init(sender: CommandSender, target: RbPlayer, args: Args): Placeholders {
-        if (args[playersParam]) addFlag(target, "players")
-        if (args[animals]) addFlag(target, "animals")
-        if (args[plants]) addFlag(target, "plants")
+        addFlagsIf(target, args[playersParam] to "players", args[animals] to "animals", args[plants] to "plants")
 
         setTaskTimer(target, {
             if (hasFlag(target, "plants")) {

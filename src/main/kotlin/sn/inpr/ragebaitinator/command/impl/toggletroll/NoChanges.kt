@@ -33,8 +33,7 @@ class NoChanges : BaseToggleTroll(), BlockBreakSubscriber, BlockPlaceSubscriber 
         return if (!mine && !place) {
             errPlaceholders(language.bothFalse, target)
         } else {
-            if (mine) addFlag(target, "mine")
-            if (place) addFlag(target, "place")
+            addFlagsIf(target, mine to "mine", place to "place")
             placeholdersOr("init", "%prefix% %c1%%player% %c2%can no longer make block changes", target)
         }
     }
