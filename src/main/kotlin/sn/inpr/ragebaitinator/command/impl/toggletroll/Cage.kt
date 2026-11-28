@@ -7,7 +7,6 @@ import org.bukkit.entity.Player
 import org.bukkit.event.block.BlockBreakEvent
 import org.bukkit.event.player.PlayerMoveEvent
 import org.bukkit.event.player.PlayerRespawnEvent
-import sn.inpr.ragebaitinator.Main.Companion.runTaskLater
 import sn.inpr.ragebaitinator.command.def.*
 import sn.inpr.ragebaitinator.listeners.BlockBreakSubscriber
 import sn.inpr.ragebaitinator.listeners.PlayerMoveSubscriber
@@ -17,15 +16,14 @@ import sn.inpr.ragebaitinator.type.RbPlayer
 import sn.inpr.ragebaitinator.type.Structure
 import sn.inpr.ragebaitinator.type.rb
 import sn.inpr.ragebaitinator.utility.LocationUtil
+import sn.inpr.ragebaitinator.utility.Tasks
 
 @CommandInfo(
     name = "cage",
     category = CommandInfo.Category.WORLD,
     icon = Material.IRON_BARS,
     description = "Puts a player in a cage.",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ],
+    attributes = [ CommandInfo.Attribute.LOGOUT ],
     incompatible = [ "void" ]
 )
 class Cage : BaseToggleTroll(), PlayerMoveSubscriber, PlayerRespawnSubscriber, BlockBreakSubscriber {
@@ -137,7 +135,7 @@ class Cage : BaseToggleTroll(), PlayerMoveSubscriber, PlayerRespawnSubscriber, B
 
     override fun onPlayerRespawn(event: PlayerRespawnEvent) {
         if (hasField(event.player, "cage"))
-            runTaskLater({ event.player.teleport(getField<Location>(event.player, "cage") ?: return@runTaskLater) }, 1)
+            Tasks.runTaskLater({ event.player.teleport(getField<Location>(event.player, "cage") ?: return@runTaskLater) }, 1)
     }
 
     override fun onBlockBreak(event: BlockBreakEvent) {

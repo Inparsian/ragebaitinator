@@ -15,9 +15,7 @@ import sn.inpr.ragebaitinator.type.RbPlayer
     category = CommandInfo.Category.INVENTORY,
     icon = Material.WOODEN_PICKAXE,
     description = "Made in the cheapest factory. Makes a player's tools and armor wear out far faster.",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT ]
 )
 class Fragile : BaseToggleTroll(), PlayerItemDamageSubscriber {
     private val multiplier = param<Int>("Multiplier", "How many times faster items wear out. Set to 0 to make them break instantly.", default = 10, range = 0..1000)

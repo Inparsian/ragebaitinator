@@ -216,15 +216,15 @@ value class RbPlayer(val uuid: UUID) {
     }
 
     /** Hides [other] from this player */
-    fun hidePlayer(other: RbPlayer) = other.bukkit?.let { bukkit?.hidePlayer(Main.instance(), it) }
+    fun hidePlayer(other: RbPlayer) = other.bukkit?.let { bukkit?.hidePlayer(Main.plugin, it) }
     /** Shows [other] to this player */
-    fun showPlayer(other: RbPlayer) = other.bukkit?.let { bukkit?.showPlayer(Main.instance(), it) }
+    fun showPlayer(other: RbPlayer) = other.bukkit?.let { bukkit?.showPlayer(Main.plugin, it) }
     /** Hides then re-shows [other] to this player */
     fun refreshPlayer(other: RbPlayer) { hidePlayer(other); showPlayer(other) }
     /** Hides [other] from this player */
-    fun hideEntity(other: Entity) = bukkit?.hideEntity(Main.instance(), other)
+    fun hideEntity(other: Entity) = bukkit?.hideEntity(Main.plugin, other)
     /** Shows [other] to this player */
-    fun showEntity(other: Entity) = bukkit?.showEntity(Main.instance(), other)
+    fun showEntity(other: Entity) = bukkit?.showEntity(Main.plugin, other)
     /** Gets if [other] is visible to this player */
     fun canSee(other: RbPlayer): Boolean = bukkit?.let { viewer -> other.bukkit?.let { viewer.canSee(it) } } == true
 

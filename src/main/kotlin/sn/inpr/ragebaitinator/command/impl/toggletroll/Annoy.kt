@@ -13,14 +13,16 @@ import sn.inpr.ragebaitinator.type.RbPlayer
     category = CommandInfo.Category.ILLUSIONS,
     icon = Material.VILLAGER_SPAWN_EGG,
     description = "Hrmm. Annoys a player with villager sounds.",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT ]
 )
 class Annoy : BaseToggleTroll() {
+    companion object {
+        const val SOUND = "entity.villager.ambient"
+    }
+
     override fun init(sender: CommandSender, target: RbPlayer, args: Args): Placeholders {
         setTaskRandomTimer(target, {
-            target.playSound(target.location, "entity.villager.ambient", 1f, 1f)
+            target.playSound(target.location, SOUND, 1f, 1f)
         }, 0, 100, 200)
         return placeholdersOr("init", "%prefix% %c1%%player% %c2%is now hearing voices in their head", target)
     }

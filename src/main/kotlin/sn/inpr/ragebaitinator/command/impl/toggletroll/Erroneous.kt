@@ -21,9 +21,7 @@ import sn.inpr.ragebaitinator.utility.MathUtil
     category = CommandInfo.Category.COMBAT,
     icon = Material.BOW,
     description = "That's some amazing accuracy you've got there!",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT ]
 )
 class Erroneous : BaseToggleTroll(), EntityShootBowSubscriber, ProjectileLaunchSubscriber {
     override fun init(sender: CommandSender, target: RbPlayer, args: Args): Placeholders

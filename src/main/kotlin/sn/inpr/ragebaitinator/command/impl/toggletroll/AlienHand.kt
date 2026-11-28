@@ -23,9 +23,7 @@ import sn.inpr.ragebaitinator.utility.MathUtil
     category = CommandInfo.Category.ILLUSIONS,
     icon = Material.ENDERMITE_SPAWN_EGG,
     description = "MY HAND IS INFECTED BY SOME ALIEN PARASITE",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT ]
 )
 class AlienHand : BaseToggleTroll() {
     private val frequency = param<Int>("Frequency", "How frequently to swing the player's hand, in ticks.", default = 140, range = 5..360)
@@ -53,9 +51,7 @@ class AlienHand : BaseToggleTroll() {
     override fun init(sender: CommandSender, target: RbPlayer, args: Args): Placeholders {
         val minPeriod = (args[frequency].toFloat() / 1.25).toLong()
         val maxPeriod = (args[frequency].toFloat() * 1.25).toLong()
-            setTaskRandomTimer(target, {
-            swing(target)
-        }, MathUtil.random(minPeriod, maxPeriod), minPeriod, maxPeriod)
+        setTaskRandomTimer(target, { swing(target) }, MathUtil.random(minPeriod, maxPeriod), minPeriod, maxPeriod)
 
         return placeholdersOr("init", "%prefix% %c1%%player% %c2%now has Alien Hand Syndrome", target)
     }

@@ -48,6 +48,7 @@ tasks {
     }
 
     shadowJar {
+        minimizeJar = true
         archiveClassifier = ""
 
         // set deployDir in ~/.gradle/gradle.properties (or pass -PdeployDir=...) to build the jar straight into a plugins folder

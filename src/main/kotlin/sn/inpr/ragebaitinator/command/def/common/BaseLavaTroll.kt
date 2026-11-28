@@ -3,13 +3,12 @@ package sn.inpr.ragebaitinator.command.def.common
 import org.bukkit.Material
 import org.bukkit.block.Block
 import org.bukkit.entity.Player
-import sn.inpr.ragebaitinator.Main.Companion.runTask
-import sn.inpr.ragebaitinator.Main.Companion.runTaskLater
 import sn.inpr.ragebaitinator.command.def.BaseToggleTroll
 import sn.inpr.ragebaitinator.command.def.RemoveReason
 import sn.inpr.ragebaitinator.database.Blocks
 import sn.inpr.ragebaitinator.type.RbPlayer
 import sn.inpr.ragebaitinator.type.rb
+import sn.inpr.ragebaitinator.utility.Tasks
 
 /**
  * A toggle troll that turns a block into lava whenever a certain event happens. The lava is rolled back after a
@@ -32,10 +31,10 @@ abstract class BaseLavaTroll : BaseToggleTroll() {
         if (!hasFlag(player, "persistent"))
             removePlayer(player)
 
-        runTask {
+        Tasks.runTask {
             val owner = rollbackOwner(player)
             Blocks.place(owner, listOf(block to Material.LAVA))
-            runTaskLater({ Blocks.release(owner, listOf(block)) }, LAVA_LIFETIME_TICKS)
+            Tasks.runTaskLater({ Blocks.release(owner, listOf(block)) }, LAVA_LIFETIME_TICKS)
         }
     }
 

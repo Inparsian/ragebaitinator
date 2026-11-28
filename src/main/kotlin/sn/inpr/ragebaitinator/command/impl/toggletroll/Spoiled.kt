@@ -17,9 +17,7 @@ import sn.inpr.ragebaitinator.type.RbPlayer
     category = CommandInfo.Category.SURVIVAL,
     icon = Material.SPIDER_EYE,
     description = "Smells fine, looks fine... Poisons a player the next (or every) time they eat.",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT ]
 )
 class Spoiled : BaseToggleTroll(), PlayerItemConsumeSubscriber {
     private val persistent = param<Boolean>("Persistent", "Should this continue to be active after the player eats something?", default = false)

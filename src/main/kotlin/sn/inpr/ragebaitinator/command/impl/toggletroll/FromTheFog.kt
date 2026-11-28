@@ -27,9 +27,7 @@ import com.github.retrooper.packetevents.protocol.world.Location as PacketLocati
     category = CommandInfo.Category.ILLUSIONS,
     icon = Material.PLAYER_HEAD,
     description = "You can't see him, but I promise, he can see you.",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT, CommandInfo.Attribute.DEATH
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT, CommandInfo.Attribute.DEATH ]
 )
 class FromTheFog : BaseToggleTroll() {
     private val interval = param<Int>("Interval", "The average amount of seconds between each appearance.", default = 90, range = 5..3600)

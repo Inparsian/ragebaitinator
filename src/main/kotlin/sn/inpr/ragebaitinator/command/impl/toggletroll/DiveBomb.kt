@@ -12,9 +12,7 @@ import sn.inpr.ragebaitinator.type.RbPlayer
     category = CommandInfo.Category.MOVEMENT,
     icon = Material.PHANTOM_MEMBRANE,
     description = "Mayday, mayday!",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT ]
 )
 class DiveBomb : BaseToggleTroll() {
     override fun conditions(target: RbPlayer) = Conditions(target)

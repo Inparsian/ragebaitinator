@@ -9,9 +9,6 @@ import org.bukkit.event.Event
 import org.bukkit.event.player.PlayerEvent
 import org.bukkit.scheduler.BukkitTask
 import sn.inpr.ragebaitinator.Main.Companion.language
-import sn.inpr.ragebaitinator.Main.Companion.runTaskLater
-import sn.inpr.ragebaitinator.Main.Companion.runTaskRandomTimer
-import sn.inpr.ragebaitinator.Main.Companion.runTaskTimer
 import sn.inpr.ragebaitinator.command.CommandManager
 import sn.inpr.ragebaitinator.gui.GuiHandler
 import sn.inpr.ragebaitinator.gui.TrollToggleSubscriber
@@ -19,8 +16,9 @@ import sn.inpr.ragebaitinator.type.Placeholders
 import sn.inpr.ragebaitinator.type.RbPlayer
 import sn.inpr.ragebaitinator.type.asRb
 import sn.inpr.ragebaitinator.type.rb
-import sn.inpr.ragebaitinator.utility.ChatUtil.send
+import sn.inpr.ragebaitinator.utility.Chat.send
 import sn.inpr.ragebaitinator.utility.PlayerUtil
+import sn.inpr.ragebaitinator.utility.Tasks
 import java.util.*
 import java.util.concurrent.ConcurrentHashMap
 
@@ -39,14 +37,14 @@ abstract class BaseCommand {
 
     fun String.placeholders() = Placeholders(this)
 
+    val info: CommandInfo
+        get() = this::class.java.getAnnotation(CommandInfo::class.java)
+            ?: error("${this::class.simpleName} is missing @CommandInfo")
+
     abstract fun process(sender: CommandSender, command: Command, label: String, args: Args)
     open fun onDisable() {}
     open fun onInstantiate() {}
     open fun onReload() {}
-
-    val info: CommandInfo
-        get() = this::class.java.getAnnotation(CommandInfo::class.java)
-            ?: error("${this::class.simpleName} is missing @CommandInfo")
 
     fun hasPermission(sender: CommandSender) = sender.hasPermission("ragebaitinator.commands.${info.name.lowercase()}")
 
@@ -61,7 +59,9 @@ abstract class BaseCommand {
         completions: List<String> = emptyList(),
         strictCompletion: Boolean = false,
         completionAliases: List<String> = emptyList(),
-    ): Param<T> = Param(T::class, purpose, description, true, completions, strictCompletion, completionAliases, default)
+    ): Param<T> {
+        return Param(T::class, purpose, description, true, completions, strictCompletion, completionAliases, default)
+    }
 
     /** A number that is moved into [range] when it's outside it */
     protected inline fun <reified T> param(
@@ -70,8 +70,9 @@ abstract class BaseCommand {
         default: T,
         range: ClosedRange<T>,
         step: Number? = null
-    ): Param<T> where T : Comparable<T>, T : Any =
-        Param(T::class, purpose, description, true, emptyList(), false, emptyList(), default, range, step)
+    ): Param<T> where T : Comparable<T>, T : Any {
+        return Param(T::class, purpose, description, true, emptyList(), false, emptyList(), default, range, step)
+    }
 
     /** An argument that is nothing when it isn't given */
     protected inline fun <reified T : Any> optional(
@@ -80,7 +81,9 @@ abstract class BaseCommand {
         completions: List<String> = emptyList(),
         strictCompletion: Boolean = false,
         completionAliases: List<String> = emptyList(),
-    ): OptionalParam<T> = OptionalParam(T::class, purpose, description, completions, strictCompletion, completionAliases)
+    ): OptionalParam<T> {
+        return OptionalParam(T::class, purpose, description, completions, strictCompletion, completionAliases)
+    }
 
     /** An argument that has to be given */
     protected inline fun <reified T : Any> required(
@@ -89,10 +92,12 @@ abstract class BaseCommand {
         completions: List<String> = emptyList(),
         strictCompletion: Boolean = false,
         completionAliases: List<String> = emptyList(),
-    ): Param<T> = Param(T::class, purpose, description, false, completions, strictCompletion, completionAliases, null)
+    ): Param<T> {
+        return Param(T::class, purpose, description, false, completions, strictCompletion, completionAliases, null)
+    }
 
-    fun stringifySyntax(): String =
-        syntax.mapNotNull { syntax ->
+    fun stringifySyntax(): String {
+        return syntax.mapNotNull { syntax ->
             if (syntax.purpose.isEmpty()) {
                 return@mapNotNull if (syntax.type == Targets::class) {
                     if (syntax.optional) "[player]" else "<player>"
@@ -113,6 +118,7 @@ abstract class BaseCommand {
             val inner = name + syntax.defaultText.takeIf { it.isNotEmpty() }?.let { "=$it" }.orEmpty()
             if (syntax.optional) "[$inner]" else "<$inner>"
         }.joinToString(" ")
+    }
 
     fun sendUsage(sender: CommandSender) {
         val placeholders = placeholdersOr("usage", "%prefix% %c2%Usage: %c3%/rb %command% %syntax%")
@@ -369,7 +375,7 @@ abstract class BaseToggleTroll : BaseTroll() {
         if (!hasPlayer(player))
             return null
         removeTask(player, key)
-        val task = runTaskLater({
+        val task = Tasks.runTaskLater({
             if (hasPlayer(player))
                 runnable.run()
         }, delay)
@@ -383,7 +389,7 @@ abstract class BaseToggleTroll : BaseTroll() {
         if (!hasPlayer(player))
             return null
         removeTask(player, key)
-        val task = runTaskTimer({
+        val task = Tasks.runTaskTimer({
             if (hasPlayer(player))
                 runnable.run()
             else
@@ -399,7 +405,7 @@ abstract class BaseToggleTroll : BaseTroll() {
         if (!hasPlayer(player))
             return null
         removeTask(player, key)
-        val task = runTaskRandomTimer({
+        val task = Tasks.runTaskRandomTimer({
             if (hasPlayer(player))
                 runnable.run()
             else

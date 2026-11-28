@@ -1,9 +1,9 @@
 package sn.inpr.ragebaitinator.database
 
 import org.bukkit.permissions.Permissible
-import sn.inpr.ragebaitinator.Main.Companion.runTaskAsync
 import sn.inpr.ragebaitinator.database.SQLite.execute
 import sn.inpr.ragebaitinator.database.SQLite.perform
+import sn.inpr.ragebaitinator.utility.Tasks
 
 object CommandHistory {
     data class CommandHistoryEntry(val playerName: String, val command: String, val timestamp: Long)
@@ -21,7 +21,7 @@ object CommandHistory {
                 "command VARCHAR(255) NOT NULL," +
                 "timestamp INTEGER NOT NULL" +
                 ");")
-        runTaskAsync(::sync)
+        Tasks.runTaskAsync(::sync)
     }
 
     @Synchronized

@@ -8,7 +8,7 @@ import sn.inpr.ragebaitinator.Main.Companion.language
 import sn.inpr.ragebaitinator.command.def.Args
 import sn.inpr.ragebaitinator.command.def.BaseCommand
 import sn.inpr.ragebaitinator.command.def.CommandInfo
-import sn.inpr.ragebaitinator.utility.ChatUtil.send
+import sn.inpr.ragebaitinator.utility.Chat.send
 
 @CommandInfo(
     name = "comet",

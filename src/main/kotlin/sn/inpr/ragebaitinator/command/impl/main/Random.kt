@@ -8,7 +8,7 @@ import sn.inpr.ragebaitinator.command.CommandManager
 import sn.inpr.ragebaitinator.command.def.*
 import sn.inpr.ragebaitinator.type.Placeholders
 import sn.inpr.ragebaitinator.type.RbPlayer
-import sn.inpr.ragebaitinator.utility.ChatUtil.send
+import sn.inpr.ragebaitinator.utility.Chat.send
 
 @CommandInfo(
     name = "random",

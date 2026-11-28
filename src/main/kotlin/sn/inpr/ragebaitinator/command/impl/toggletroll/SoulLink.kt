@@ -7,7 +7,6 @@ import org.bukkit.event.entity.EntityDamageEvent
 import org.bukkit.event.entity.EntityRegainHealthEvent
 import org.bukkit.event.entity.PlayerDeathEvent
 import sn.inpr.ragebaitinator.Main.Companion.language
-import sn.inpr.ragebaitinator.Main.Companion.runTaskLater
 import sn.inpr.ragebaitinator.command.def.*
 import sn.inpr.ragebaitinator.listeners.EntityDamageSubscriber
 import sn.inpr.ragebaitinator.listeners.EntityRegainHealthSubscriber
@@ -15,15 +14,14 @@ import sn.inpr.ragebaitinator.listeners.PlayerDeathSubscriber
 import sn.inpr.ragebaitinator.type.Placeholders
 import sn.inpr.ragebaitinator.type.RbPlayer
 import sn.inpr.ragebaitinator.type.asRb
+import sn.inpr.ragebaitinator.utility.Tasks
 
 @CommandInfo(
     name = "soullink",
     category = CommandInfo.Category.SURVIVAL,
     icon = Material.HEART_OF_THE_SEA,
     description = "Links the souls of two players. If one dies, so does the other.",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT ]
 )
 class SoulLink : BaseToggleTroll(), PlayerDeathSubscriber, EntityDamageSubscriber, EntityRegainHealthSubscriber {
     companion object {
@@ -119,7 +117,7 @@ class SoulLink : BaseToggleTroll(), PlayerDeathSubscriber, EntityDamageSubscribe
         val soulmate = getField<RbPlayer>(player, FIELD_NAME) ?: return
         if (soulmate.isDead || !pending.add(soulmate))
             return
-        runTaskLater({
+        Tasks.runTaskLater({
             if (pending.remove(soulmate) && !soulmate.isDead) {
                 killing = true
                 try {

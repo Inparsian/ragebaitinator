@@ -10,8 +10,7 @@ import org.bukkit.event.world.WorldLoadEvent
 import org.bukkit.inventory.BlockInventoryHolder
 import org.bukkit.util.BlockVector
 import sn.inpr.ragebaitinator.Log.info
-import sn.inpr.ragebaitinator.Main.Companion.runTask
-import sn.inpr.ragebaitinator.Main.Companion.runTaskTimer
+import sn.inpr.ragebaitinator.utility.Tasks
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.sql.Connection
@@ -66,13 +65,13 @@ object Blocks : Listener {
         }
 
         // with load: STARTUP, worlds don't exist yet and tasks only start running once they do
-        runTask { Bukkit.getWorlds().forEach(::recover) }
-        runTaskTimer(::purgeReleased, PURGE_PERIOD_TICKS, PURGE_PERIOD_TICKS)
+        Tasks.runTask { Bukkit.getWorlds().forEach(::recover) }
+        Tasks.runTaskTimer(::purgeReleased, PURGE_PERIOD_TICKS, PURGE_PERIOD_TICKS)
     }
 
     @EventHandler
     fun onWorldLoad(event: WorldLoadEvent) {
-        runTask { recover(event.world) }
+        Tasks.runTask { recover(event.world) }
     }
 
     fun place(owner: String, changes: List<Pair<Block, Material>>, applyPhysics: Boolean = true) {

@@ -15,9 +15,7 @@ import sn.inpr.ragebaitinator.type.RbPlayer
     category = CommandInfo.Category.EXPLOSIVES,
     icon = Material.COOKED_BEEF,
     description = "Makes a player explode next (or every) time they eat something.",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT ]
 )
 class BoomEat : BaseBoomTroll(), PlayerItemConsumeSubscriber {
     private val persistent = param<Boolean>("Persistent", "Should this continue to be active after the player eats something?", default = false)

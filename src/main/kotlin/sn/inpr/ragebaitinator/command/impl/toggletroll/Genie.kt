@@ -8,7 +8,6 @@ import org.bukkit.event.player.AsyncPlayerChatEvent
 import org.bukkit.potion.PotionEffect
 import org.bukkit.potion.PotionEffectType
 import org.bukkit.util.Vector
-import sn.inpr.ragebaitinator.Main.Companion.runTask
 import sn.inpr.ragebaitinator.command.def.Args
 import sn.inpr.ragebaitinator.command.def.BaseToggleTroll
 import sn.inpr.ragebaitinator.command.def.CommandInfo
@@ -16,6 +15,7 @@ import sn.inpr.ragebaitinator.listeners.AsyncPlayerChatSubscriber
 import sn.inpr.ragebaitinator.type.Placeholders
 import sn.inpr.ragebaitinator.type.RbPlayer
 import sn.inpr.ragebaitinator.utility.LocationUtil
+import sn.inpr.ragebaitinator.utility.Tasks
 
 // Another one of my favorites. Cause of Kotlin I can do way more than the old iteration
 // without it looking like spaghetti :)
@@ -24,9 +24,7 @@ import sn.inpr.ragebaitinator.utility.LocationUtil
     category = CommandInfo.Category.CHAT,
     icon = Material.LANTERN,
     description = "Be careful what you wish for :)",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT ]
 )
 class Genie : BaseToggleTroll(), AsyncPlayerChatSubscriber {
     data class GenieMobEntry(val singular: String, val plural: String, val type: EntityType)
@@ -88,7 +86,7 @@ class Genie : BaseToggleTroll(), AsyncPlayerChatSubscriber {
         if (!event.isAsynchronous || !hasPlayer(event.player))
             return
         val message = ChatColor.stripColor(event.message).lowercase()
-        runTask {
+        Tasks.runTask {
             fun m(match: String) = Regex("\\b$match\\b", RegexOption.IGNORE_CASE).containsMatchIn(message)
 
             // mob pass

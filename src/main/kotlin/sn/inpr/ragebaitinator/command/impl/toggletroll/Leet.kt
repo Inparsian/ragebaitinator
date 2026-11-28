@@ -15,9 +15,7 @@ import sn.inpr.ragebaitinator.utility.TextTransform
     category = CommandInfo.Category.CHAT,
     icon = Material.CHAIN_COMMAND_BLOCK,
     description = "1337",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ],
+    attributes = [ CommandInfo.Attribute.LOGOUT ],
     incompatible = [ "stutter", "pirate", "haxorman", "uwu", "oink", "garble", "mock", "clap", "backwards", "yell", "censor" ]
 )
 class Leet : BaseChatTroll() {

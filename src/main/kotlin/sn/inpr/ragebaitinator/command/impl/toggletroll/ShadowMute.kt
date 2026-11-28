@@ -15,9 +15,7 @@ import sn.inpr.ragebaitinator.type.RbPlayer
     category = CommandInfo.Category.CHAT,
     icon = Material.NOTE_BLOCK,
     description = "Talking to yourself is the first sign.",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT ]
 )
 class ShadowMute : BaseToggleTroll(), AsyncPlayerChatSubscriber {
     override fun init(sender: CommandSender, target: RbPlayer, args: Args): Placeholders

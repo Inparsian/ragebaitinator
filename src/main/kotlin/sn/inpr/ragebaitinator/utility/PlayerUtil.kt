@@ -201,7 +201,8 @@ object PlayerUtil {
 
             if (local)
                 rbPlayer.sendPacket(damageEventPacket)
-            else player.world.rbPlayers.sendPacket(damageEventPacket)
+            else
+                player.world.rbPlayers.sendPacket(damageEventPacket)
         } else {
             // the notchian server sends both animation & entity status packets
             val animationPacket = WrapperPlayServerEntityAnimation(player.entityId, WrapperPlayServerEntityAnimation.EntityAnimationType.HURT)
@@ -214,15 +215,14 @@ object PlayerUtil {
             if (local)
                 rbPlayer.sendPacket(animationPacket, statusPacket)
             else
-                player.world.rbPlayers.sendPacket(statusPacket, animationPacket)
+                player.world.rbPlayers.sendPacket(animationPacket, statusPacket)
         }
 
         // neither packet plays the hurt/death sound for anyone else
         if (!local)
-            for (p in Bukkit.getOnlinePlayers()) {
-                if (p.uniqueId == rbPlayer.uuid) continue
-
-                p.playSound(player.location, "entity.player.${if (fatal) "death" else "hurt"}", 1f, 1f)
+            for (p in player.world.rbPlayers.filter { it.uuid != rbPlayer.uuid }) {
+                val sound = if (fatal) "death" else "hurt"
+                p.playSound(player.location, "entity.player.$sound", 1f, 1f)
             }
     }
 }

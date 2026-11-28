@@ -15,9 +15,7 @@ import sn.inpr.ragebaitinator.utility.TextTransform
     category = CommandInfo.Category.CHAT,
     icon = Material.FILLED_MAP,
     description = "Arr! Makes a player talk like a pirate.",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ],
+    attributes = [ CommandInfo.Attribute.LOGOUT ],
     incompatible = [ "haxorman", "uwu", "oink", "garble", "mock", "leet", "clap", "backwards", "yell", "censor", "stutter" ]
 )
 class Pirate : BaseChatTroll() {

@@ -10,10 +10,10 @@ import org.bukkit.event.inventory.InventoryCloseEvent
 import org.bukkit.event.inventory.InventoryDragEvent
 import org.bukkit.event.player.AsyncPlayerChatEvent
 import org.bukkit.event.player.PlayerQuitEvent
-import sn.inpr.ragebaitinator.Main.Companion.runTask
 import sn.inpr.ragebaitinator.gui.def.Menu
 import sn.inpr.ragebaitinator.type.Placeholders
-import sn.inpr.ragebaitinator.utility.ChatUtil.send
+import sn.inpr.ragebaitinator.utility.Chat.send
+import sn.inpr.ragebaitinator.utility.Tasks
 
 interface TrollToggleSubscriber
 interface CommandHistorySubscriber
@@ -101,7 +101,7 @@ object GuiHandler : Listener {
         }
 
         // menus are only ever changed from the main thread
-        runTask {
+        Tasks.runTask {
             input.accept(event.message)
             input.menu.open()
         }

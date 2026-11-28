@@ -56,7 +56,7 @@ class OverviewMenu(player: Player) : PaginationMenu(
         if (trolled.isNotEmpty() && player.hasPermission("ragebaitinator.commands.pardon"))
             addItem(inventory, 8, Material.FEATHER, GuiText.text("gui.overview.pardonAll.name"), GuiText.lines("gui.overview.pardonAll.lore"), false, PARDON_ALL)
 
-        pageOf(trolled, page, PAGE_SIZE).forEachIndexed { index, (trolledPlayer, _) ->
+        pageOf(trolled, page, PAGE_SIZE).forEachIndexed { index, [trolledPlayer] ->
             val head = playerHeadItem(trolledPlayer, hints = false)
             val meta = head.itemMeta!!
             meta.lore = (meta.lore ?: listOf()) + GuiText.lines("gui.overview.head.manage")

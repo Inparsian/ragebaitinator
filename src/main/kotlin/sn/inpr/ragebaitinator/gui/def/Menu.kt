@@ -11,11 +11,10 @@ import org.bukkit.inventory.ItemStack
 import org.bukkit.inventory.meta.ItemMeta
 import org.bukkit.persistence.PersistentDataType
 import sn.inpr.ragebaitinator.Main
-import sn.inpr.ragebaitinator.Main.Companion.runTaskIfNotPrimaryThread
-import sn.inpr.ragebaitinator.Main.Companion.runTaskLater
 import sn.inpr.ragebaitinator.gui.GuiHandler
 import sn.inpr.ragebaitinator.gui.GuiText
 import sn.inpr.ragebaitinator.utility.ItemUtil
+import sn.inpr.ragebaitinator.utility.Tasks
 
 abstract class Menu(val player: Player) : InventoryHolder {
     companion object {
@@ -27,19 +26,19 @@ abstract class Menu(val player: Player) : InventoryHolder {
         const val LAST_PAGE = "lastPage"
 
         // what an item does when it's clicked is kept on the item itself. what it's called is up to the language file
-        private val actionKey get() = Main.makeKey("gui_action")
+        private val actionKey get() = Main.namespacedKey("gui_action")
 
         fun tag(meta: ItemMeta, action: String) = meta.persistentDataContainer.set(actionKey, PersistentDataType.STRING, action)
         fun actionOf(item: ItemStack?): String? = item?.itemMeta?.persistentDataContainer?.get(actionKey, PersistentDataType.STRING)
     }
 
     private fun openInventory() {
-        runTaskIfNotPrimaryThread {
+        Tasks.runTaskIfNotPrimaryThread {
             if (setbackCondition())
                 setbackMenu()?.open()
             else
                 // 1 tick delay as online player list updates can be late
-                runTaskLater({ player.openInventory(getInventory()) }, 1)
+                Tasks.runTaskLater({ player.openInventory(getInventory()) }, 1)
         }
     }
 
@@ -57,7 +56,7 @@ abstract class Menu(val player: Player) : InventoryHolder {
     // someone who has left is still in the list of who is online for a moment,
     // so what shows them has to wait
     fun updateLater() {
-        runTaskLater({ update() }, 2)
+        Tasks.runTaskLater(::update, 2)
     }
 
     fun open() {
@@ -66,7 +65,7 @@ abstract class Menu(val player: Player) : InventoryHolder {
     }
 
     fun close() {
-        runTaskIfNotPrimaryThread { player.closeInventory() }
+        Tasks.runTaskIfNotPrimaryThread { player.closeInventory() }
         GuiHandler.removeMenu(player)
     }
 

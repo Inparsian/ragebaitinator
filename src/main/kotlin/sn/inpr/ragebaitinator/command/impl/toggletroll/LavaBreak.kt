@@ -15,9 +15,7 @@ import sn.inpr.ragebaitinator.type.RbPlayer
     category = CommandInfo.Category.WORLD,
     icon = Material.MAGMA_BLOCK,
     description = "Mining is a hot job. Makes the next (or every) block a player breaks turn into lava.",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT ]
 )
 class LavaBreak : BaseLavaTroll(), BlockBreakSubscriber {
     private val persistent = param<Boolean>("Persistent", "Should this continue to be active after the player breaks a block?", default = false)

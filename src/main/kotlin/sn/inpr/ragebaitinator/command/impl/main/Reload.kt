@@ -8,7 +8,7 @@ import sn.inpr.ragebaitinator.command.CommandManager
 import sn.inpr.ragebaitinator.command.def.Args
 import sn.inpr.ragebaitinator.command.def.BaseCommand
 import sn.inpr.ragebaitinator.command.def.CommandInfo
-import sn.inpr.ragebaitinator.utility.ChatUtil.send
+import sn.inpr.ragebaitinator.utility.Chat.send
 import sn.inpr.ragebaitinator.utility.TimeUtil
 
 @CommandInfo(

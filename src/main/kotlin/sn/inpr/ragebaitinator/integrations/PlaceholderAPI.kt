@@ -25,8 +25,8 @@ object PAPI {
 }
 
 class PAPIExpansion : PlaceholderExpansion() {
-    val pluginVersion = Main.instance().description.version
-    val pluginAuthor = Main.instance().description.authors.joinToString(", ")
+    val pluginVersion = Main.plugin.description.version
+    val pluginAuthor = Main.plugin.description.authors.joinToString(", ")
 
     override fun getIdentifier(): String = "ragebaitinator"
     override fun getAuthor(): String = pluginAuthor

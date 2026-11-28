@@ -14,9 +14,7 @@ import sn.inpr.ragebaitinator.type.RbPlayer
     category = CommandInfo.Category.CHAT,
     icon = Material.ARROW,
     description = "ynnuf era segassem sdrawkcab ah hA",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ],
+    attributes = [ CommandInfo.Attribute.LOGOUT ],
     incompatible = [ "stutter", "pirate", "haxorman", "uwu", "oink", "garble", "mock", "leet", "clap", "yell", "censor" ]
 )
 class Backwards : BaseChatTroll() {

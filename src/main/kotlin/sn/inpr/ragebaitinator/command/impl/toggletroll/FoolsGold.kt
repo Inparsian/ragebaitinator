@@ -20,9 +20,7 @@ import sn.inpr.ragebaitinator.utility.MathUtil
     category = CommandInfo.Category.ILLUSIONS,
     icon = Material.DIAMOND_ORE,
     description = "All that glitters is not diamond.",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT ]
 )
 class FoolsGold : BaseToggleTroll(), BlockBreakSubscriber {
     private companion object {

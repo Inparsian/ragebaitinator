@@ -7,6 +7,27 @@ object TextTransform {
     private val sentenceRegex = Regex("""[^.!?]*[.!?]+\s*|[^.!?]+""")
     private val wordRegex = Regex("""[A-Za-z]+(?:'[A-Za-z]+)*""")
 
+    fun splitAtLength(string: String, length: Int, append: String?): MutableList<String> {
+        // split between words
+        val strings: MutableList<String> = mutableListOf()
+        val words = string.split(" ".toRegex()).dropLastWhile { it.isEmpty() }.toTypedArray()
+        var index = 0
+        var lastIndex = 0
+
+        for (word in words) {
+            index += word.length + 1
+
+            if (index > length * (strings.size + 1)) {
+                strings.add(append + string.substring(lastIndex, index - word.length - 1))
+                lastIndex = index - word.length - 1
+            }
+        }
+
+        strings.add(append + string.substring(lastIndex))
+
+        return strings
+    }
+
     fun md5(message: String, random: Random = Random.Default): String {
         val salt = (1..8).joinToString("") { "0123456789abcdef"[random.nextInt(16)].toString() }
         val digest = MessageDigest.getInstance("MD5").digest((message + salt).toByteArray(Charsets.UTF_8))

@@ -27,7 +27,7 @@ object SQLite {
 
                 CommandHistory.initialize()
                 // we attempt to init Blocks during the plugin's enable phase
-                Bukkit.getPluginManager().registerEvents(Blocks, Main.instance())
+                Bukkit.getPluginManager().registerEvents(Blocks, Main.plugin)
                 Blocks.initialize()
 
                 return connection

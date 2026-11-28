@@ -3,7 +3,7 @@ package sn.inpr.ragebaitinator.gui
 import sn.inpr.ragebaitinator.Main
 import sn.inpr.ragebaitinator.Main.Companion.language
 import sn.inpr.ragebaitinator.utility.HexUtil.hexifyAndColorCode
-import sn.inpr.ragebaitinator.utility.TypeUtil
+import sn.inpr.ragebaitinator.utility.TextTransform
 
 object GuiText {
     private val onlyAPlaceholder = Regex("^%([^%]+)%$")
@@ -15,8 +15,8 @@ object GuiText {
         "c1" -> language.primaryColor
         "c2" -> language.secondaryColor
         "c3" -> language.tertiaryColor
-        "version" -> protect(Main.instance().description.version)
-        "plugin" -> protect(Main.instance().description.name)
+        "version" -> protect(Main.plugin.description.version)
+        "plugin" -> protect(Main.plugin.description.name)
         else -> null
     }
 
@@ -51,5 +51,5 @@ object GuiText {
     }
 
     fun wrap(text: String, length: Int = 50): List<String>
-        = TypeUtil.splitAtLength(text, length, language.secondaryColor).map { hexifyAndColorCode(it) }
+        = TextTransform.splitAtLength(text, length, language.secondaryColor).map { hexifyAndColorCode(it) }
 }

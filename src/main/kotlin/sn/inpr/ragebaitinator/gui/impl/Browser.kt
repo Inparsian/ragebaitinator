@@ -9,7 +9,6 @@ import org.bukkit.event.inventory.InventoryClickEvent
 import org.bukkit.event.player.PlayerQuitEvent
 import org.bukkit.inventory.Inventory
 import org.bukkit.inventory.ItemStack
-import sn.inpr.ragebaitinator.Main.Companion.runTaskLater
 import sn.inpr.ragebaitinator.command.CommandManager
 import sn.inpr.ragebaitinator.command.def.BaseToggleTroll
 import sn.inpr.ragebaitinator.command.def.BaseTroll
@@ -19,9 +18,10 @@ import sn.inpr.ragebaitinator.gui.def.PaginationMenu
 import sn.inpr.ragebaitinator.gui.def.Selection
 import sn.inpr.ragebaitinator.listeners.PlayerQuitSubscriber
 import sn.inpr.ragebaitinator.type.Placeholders
-import sn.inpr.ragebaitinator.utility.ChatUtil.send
+import sn.inpr.ragebaitinator.utility.Chat.send
 import sn.inpr.ragebaitinator.utility.ItemUtil
 import sn.inpr.ragebaitinator.utility.MathUtil
+import sn.inpr.ragebaitinator.utility.Tasks
 
 private const val TAB = "tab:"
 private const val SEARCH = "search"
@@ -256,6 +256,6 @@ class TrollBrowser(
 
     override fun onPlayerQuit(event: PlayerQuitEvent) {
         if (event.player.name in selection.names)
-            runTaskLater({ if (selection.isGone) setbackMenu().open() else update() }, 2)
+            Tasks.runTaskLater({ if (selection.isGone) setbackMenu().open() else update() }, 2)
     }
 }

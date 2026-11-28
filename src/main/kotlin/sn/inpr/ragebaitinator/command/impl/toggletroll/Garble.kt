@@ -15,9 +15,7 @@ import sn.inpr.ragebaitinator.utility.TextTransform
     category = CommandInfo.Category.CHAT,
     icon = Material.WRITABLE_BOOK,
     description = "Now they maek even less senes!",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ],
+    attributes = [ CommandInfo.Attribute.LOGOUT ],
     incompatible = [ "stutter", "pirate", "haxorman", "uwu", "oink", "mock", "leet", "clap", "backwards", "yell", "censor" ]
 )
 class Garble : BaseChatTroll() {

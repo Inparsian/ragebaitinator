@@ -15,9 +15,7 @@ import sn.inpr.ragebaitinator.type.RbPlayer
     category = CommandInfo.Category.COMBAT,
     icon = Material.WOODEN_SWORD,
     description = "They punch like a girl!!",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ],
+    attributes = [ CommandInfo.Attribute.LOGOUT ],
     incompatible = [ "thorns" ]
 )
 class Harmless : BaseToggleTroll(), EntityDamageByEntitySubscriber {

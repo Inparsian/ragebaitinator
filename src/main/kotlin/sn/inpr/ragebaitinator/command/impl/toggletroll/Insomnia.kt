@@ -18,9 +18,7 @@ import sn.inpr.ragebaitinator.type.rb
     category = CommandInfo.Category.SURVIVAL,
     icon = Material.WHITE_BED,
     description = "Prevents a player from sleeping.",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT ]
 )
 class Insomnia : BaseToggleTroll(), PlayerBedEnterSubscriber {
     override fun init(sender: CommandSender, target: RbPlayer, args: Args): Placeholders

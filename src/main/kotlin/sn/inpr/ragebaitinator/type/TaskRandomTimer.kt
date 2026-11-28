@@ -5,51 +5,51 @@ import org.bukkit.plugin.Plugin
 import org.bukkit.scheduler.BukkitTask
 import sn.inpr.ragebaitinator.utility.MathUtil
 
-class RandomTimer(
+class TaskRandomTimer(
     private val plugin: Plugin,
-    private val runnable: Runnable,
+    private val task: Runnable,
     private val minTicks: Long,
     private val maxTicks: Long,
     delay: Long
 ) : Runnable, BukkitTask {
-    @Volatile private var task: BukkitTask
+    @Volatile private var bukkitTask: BukkitTask
     private val lock = Any()
     @Volatile private var cancelled = false
 
     init {
-        task = Bukkit.getScheduler().runTaskLater(plugin, this, delay)
+        bukkitTask = Bukkit.getScheduler().runTaskLater(plugin, this, delay)
     }
 
     override fun run() {
-        runnable.run()
+        task.run()
 
         synchronized(lock) {
             if (!cancelled) {
-                task = Bukkit.getScheduler().runTaskLater(plugin, this, MathUtil.random(minTicks, maxTicks))
+                bukkitTask = Bukkit.getScheduler().runTaskLater(plugin, this, MathUtil.random(minTicks, maxTicks))
             }
         }
     }
 
     override fun getTaskId(): Int {
-        return task.taskId
+        return bukkitTask.taskId
     }
 
     override fun getOwner(): Plugin {
-        return task.owner
+        return bukkitTask.owner
     }
 
     override fun isSync(): Boolean {
-        return task.isSync
+        return bukkitTask.isSync
     }
 
     override fun isCancelled(): Boolean {
-        return cancelled || task.isCancelled
+        return cancelled || bukkitTask.isCancelled
     }
 
     override fun cancel() {
         synchronized(lock) {
             cancelled = true
-            task.cancel()
+            bukkitTask.cancel()
         }
     }
 }

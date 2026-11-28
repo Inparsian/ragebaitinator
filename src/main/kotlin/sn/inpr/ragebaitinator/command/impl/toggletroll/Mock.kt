@@ -15,9 +15,7 @@ import sn.inpr.ragebaitinator.utility.TextTransform
     category = CommandInfo.Category.CHAT,
     icon = Material.SPONGE,
     description = "iMiTaTiOn Is ThE sInCeReSt FoRm Of FlAtTeRy",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ],
+    attributes = [ CommandInfo.Attribute.LOGOUT ],
     incompatible = [ "stutter", "pirate", "haxorman", "uwu", "oink", "garble", "leet", "clap", "backwards", "yell", "censor" ]
 )
 class Mock : BaseChatTroll() {

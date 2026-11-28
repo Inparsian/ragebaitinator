@@ -16,9 +16,7 @@ import sn.inpr.ragebaitinator.type.RbPlayer
     category = CommandInfo.Category.EXPLOSIVES,
     icon = Material.ELYTRA,
     description = "Makes a player explode next (or every) time they try to use their elytra.",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT ]
 )
 class BoomElytra : BaseBoomTroll(), EntityToggleGlideSubscriber {
     private val persistent = param<Boolean>("Persistent", "Should this continue to be active after the player tries to use their elytra?", default = false)

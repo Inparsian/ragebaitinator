@@ -16,9 +16,7 @@ import sn.inpr.ragebaitinator.utility.PlayerUtil.isFireworkBoost
     category = CommandInfo.Category.MOVEMENT,
     icon = Material.GUNPOWDER,
     description = "Makes a player unable to firework boost while gliding.",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT ]
 )
 class NoFirework : BaseToggleTroll(), PlayerInteractSubscriber {
     override fun init(sender: CommandSender, target: RbPlayer, args: Args): Placeholders

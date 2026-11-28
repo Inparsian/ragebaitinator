@@ -17,9 +17,7 @@ import sn.inpr.ragebaitinator.type.asRb
     category = CommandInfo.Category.COMBAT,
     icon = Material.REDSTONE,
     description = "Every wound is a bad one.",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT, CommandInfo.Attribute.DEATH
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT, CommandInfo.Attribute.DEATH ]
 )
 class Bleed : BaseToggleTroll(), EntityDamageSubscriber {
     private val duration = param<Int>("Duration", "How many seconds they bleed for after each hit (min 1, max 300).", default = 10, range = 1..300)

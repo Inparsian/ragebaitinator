@@ -20,9 +20,7 @@ import sn.inpr.ragebaitinator.type.shooterRb
     category = CommandInfo.Category.COMBAT,
     icon = Material.TINTED_GLASS,
     description = "Hits hard, breaks easy.",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT, CommandInfo.Attribute.DEATH
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT, CommandInfo.Attribute.DEATH ]
 )
 class GlassCannon : BaseToggleTroll(), EntityDamageByEntitySubscriber, EntityDamageSubscriber {
     private val dealt = param<Double>("Dealt", "What the damage they deal is multiplied by (min 0.1, max 20).", default = 3.0, range = 0.1..20.0)

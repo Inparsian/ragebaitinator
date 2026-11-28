@@ -4,7 +4,6 @@ import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerPl
 import org.bukkit.GameMode
 import org.bukkit.Material
 import org.bukkit.command.CommandSender
-import sn.inpr.ragebaitinator.Main.Companion.runTaskLater
 import sn.inpr.ragebaitinator.command.def.Args
 import sn.inpr.ragebaitinator.command.def.BaseToggleTroll
 import sn.inpr.ragebaitinator.command.def.CommandInfo
@@ -12,15 +11,14 @@ import sn.inpr.ragebaitinator.command.def.RemoveReason
 import sn.inpr.ragebaitinator.type.Placeholders
 import sn.inpr.ragebaitinator.type.RbPlayer
 import sn.inpr.ragebaitinator.utility.MathUtil
+import sn.inpr.ragebaitinator.utility.Tasks
 
 @CommandInfo(
     name = "quake",
     category = CommandInfo.Category.ILLUSIONS,
     icon = Material.SPYGLASS,
     description = "Constantly changes the player's FOV.",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT ]
 )
 class Quake : BaseToggleTroll() {
     fun abilities(target: RbPlayer, fovModifier: Float) = WrapperPlayServerPlayerAbilities(
@@ -46,6 +44,6 @@ class Quake : BaseToggleTroll() {
         = placeholdersOr("deinit", "%prefix% %c1%%player%%c2%'s field of view is now stable", target)
 
     override fun onRemovePlayer(player: RbPlayer, reason: RemoveReason) {
-        runTaskLater({ player.sendPacket(abilities(player, player.walkSpeed / 2f)) }, 1)
+        Tasks.runTaskLater({ player.sendPacket(abilities(player, player.walkSpeed / 2f)) }, 1)
     }
 }

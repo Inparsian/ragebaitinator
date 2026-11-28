@@ -15,9 +15,7 @@ import sn.inpr.ragebaitinator.type.RbPlayer
     category = CommandInfo.Category.INVENTORY,
     icon = Material.TOTEM_OF_UNDYING,
     description = "Makes a player's totem(s) of undying not work.",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT ]
 )
 class NoTotem : BaseToggleTroll(), EntityResurrectSubscriber {
     override fun init(sender: CommandSender, target: RbPlayer, args: Args): Placeholders

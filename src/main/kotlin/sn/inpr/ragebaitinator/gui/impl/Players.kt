@@ -10,7 +10,6 @@ import org.bukkit.event.player.PlayerJoinEvent
 import org.bukkit.event.player.PlayerQuitEvent
 import org.bukkit.inventory.Inventory
 import org.bukkit.inventory.ItemStack
-import sn.inpr.ragebaitinator.Main.Companion.runTaskLater
 import sn.inpr.ragebaitinator.command.CommandManager
 import sn.inpr.ragebaitinator.gui.GuiText
 import sn.inpr.ragebaitinator.gui.Tab
@@ -21,10 +20,7 @@ import sn.inpr.ragebaitinator.gui.def.Selection
 import sn.inpr.ragebaitinator.gui.pageOf
 import sn.inpr.ragebaitinator.listeners.PlayerJoinSubscriber
 import sn.inpr.ragebaitinator.listeners.PlayerQuitSubscriber
-import sn.inpr.ragebaitinator.utility.ItemUtil
-import sn.inpr.ragebaitinator.utility.MathUtil
-import sn.inpr.ragebaitinator.utility.PlayerUtil
-import sn.inpr.ragebaitinator.utility.TypeUtil
+import sn.inpr.ragebaitinator.utility.*
 
 private const val PAGE_SIZE = 36
 private const val PARDON = "pardon"
@@ -50,8 +46,8 @@ fun playerHeadItem(player: Player, selected: Boolean = false, hints: Boolean = t
     val trolls = when {
         active.isEmpty() -> listOf(GuiText.text("gui.players.head.none"))
         active.size > MAX_TROLL_NAMES ->
-            TypeUtil.splitAtLength(names, 60, "") + GuiText.text("gui.players.head.more", "count" to (active.size - MAX_TROLL_NAMES).toString())
-        else -> TypeUtil.splitAtLength(names, 60, "")
+            TextTransform.splitAtLength(names, 60, "") + GuiText.text("gui.players.head.more", "count" to (active.size - MAX_TROLL_NAMES).toString())
+        else -> TextTransform.splitAtLength(names, 60, "")
     }
 
     meta.setDisplayName(GuiText.text(if (selected) "gui.players.head.selectedName" else "gui.players.head.name", "player" to player.name))
@@ -194,6 +190,6 @@ class TargetMenu(player: Player, val selection: Selection) : Menu(player), Troll
 
     override fun onPlayerQuit(event: PlayerQuitEvent) {
         if (event.player.name in selection.names)
-            runTaskLater({ if (selection.isGone) setbackMenu().open() else update() }, 2)
+            Tasks.runTaskLater({ if (selection.isGone) setbackMenu().open() else update() }, 2)
     }
 }

@@ -10,9 +10,9 @@ annotation class CommandInfo(
     val description: String = "No description",
     val category: Category = Category.MISC,
     val icon: Material = Material.BOOK,
-    val aliases: Array<String> = [],
     val attributes: Array<Attribute> = [],
-    val incompatible: Array<String> = [] // trolls that are incompatible with this troll. they will be automatically removed when this troll is added
+    /** Trolls that are incompatible with this command. They will be automatically removed when this is added. */
+    val incompatible: Array<String> = []
 ) {
     enum class Category(val displayName: String, val icon: Material, val blurb: String) {
         EXPLOSIVES("Explosives", Material.TNT, "Things that go boom."),

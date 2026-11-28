@@ -16,9 +16,7 @@ import sn.inpr.ragebaitinator.type.rb
     category = CommandInfo.Category.HAZARDS,
     icon = Material.COAL,
     description = "What are you talking about? The dark can't hurt you!",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT, CommandInfo.Attribute.DEATH
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT, CommandInfo.Attribute.DEATH ]
 )
 class Grue : BaseToggleTroll(), PlayerMoveSubscriber {
     fun mark(player: RbPlayer) {

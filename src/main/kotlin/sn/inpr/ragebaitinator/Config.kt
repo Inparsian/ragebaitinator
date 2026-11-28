@@ -12,7 +12,7 @@ open class Config(fileName: String?) : YamlConfiguration() {
 
     init {
         if (fileName != null) {
-            file = File(Main.instance().dataFolder, fileName)
+            file = File(Main.plugin.dataFolder, fileName)
             default()
             reload()
         }
@@ -29,7 +29,7 @@ open class Config(fileName: String?) : YamlConfiguration() {
 
     private fun default() {
         if (file == null) return
-        val plugin = Main.instance()
+        val plugin = Main.plugin
         try {
             val resource = plugin.getResource(file!!.name) ?: return
             super.setDefaults(loadConfiguration(InputStreamReader(resource, StandardCharsets.UTF_8)))

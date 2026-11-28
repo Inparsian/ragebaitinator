@@ -22,9 +22,7 @@ import java.util.concurrent.ConcurrentHashMap
     category = CommandInfo.Category.COMBAT,
     icon = Material.SWEET_BERRIES,
     description = "Looks like they lost a fight with a skeleton. Sticks fake arrows or bee stingers in a player, which everyone can see.",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT, CommandInfo.Attribute.DEATH
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT, CommandInfo.Attribute.DEATH ]
 )
 class Pincushion : BaseToggleTroll(), PacketEventSendSubscriber {
     @Suppress("unused")

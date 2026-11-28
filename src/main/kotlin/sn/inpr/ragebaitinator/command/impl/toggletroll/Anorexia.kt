@@ -15,9 +15,7 @@ import sn.inpr.ragebaitinator.type.RbPlayer
     category = CommandInfo.Category.SURVIVAL,
     icon = Material.BREAD,
     description = "Makes a player unable to eat (also makes gapples ineffective).",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT ]
 )
 class Anorexia : BaseToggleTroll(), PlayerItemConsumeSubscriber {
     override fun init(sender: CommandSender, target: RbPlayer, args: Args): Placeholders

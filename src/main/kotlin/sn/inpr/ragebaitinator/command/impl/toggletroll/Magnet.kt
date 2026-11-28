@@ -15,9 +15,7 @@ import sn.inpr.ragebaitinator.type.RbPlayer
     category = CommandInfo.Category.HAZARDS,
     icon = Material.LODESTONE,
     description = "Attracts hostile mobs & TNT to a player.",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT ]
 )
 class Magnet : BaseToggleTroll() {
     override fun init(sender: CommandSender, target: RbPlayer, args: Args): Placeholders {

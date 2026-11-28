@@ -6,22 +6,20 @@ import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerPl
 import org.bukkit.Material
 import org.bukkit.command.CommandSender
 import org.bukkit.util.Vector
-import sn.inpr.ragebaitinator.Main.Companion.runTaskLater
 import sn.inpr.ragebaitinator.command.def.Args
 import sn.inpr.ragebaitinator.command.def.BaseToggleTroll
 import sn.inpr.ragebaitinator.command.def.CommandInfo
 import sn.inpr.ragebaitinator.listeners.PacketEventSendSubscriber
 import sn.inpr.ragebaitinator.type.Placeholders
 import sn.inpr.ragebaitinator.type.RbPlayer
+import sn.inpr.ragebaitinator.utility.Tasks
 
 @CommandInfo(
     name = "levitate",
     category = CommandInfo.Category.MOVEMENT,
     icon = Material.FEATHER,
     description = "Ascends a player to the heavens.",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT ]
 )
 class Levitate : BaseToggleTroll(), PacketEventSendSubscriber {
     private val velocity = param<Double>("Velocity", "How fast the player should ascend.", default = 0.15, range = 0.01..5.0)
@@ -36,7 +34,7 @@ class Levitate : BaseToggleTroll(), PacketEventSendSubscriber {
             if (!target.allowFlight) {
                 addFlag(target, "cancelNextAllowFlight")
                 target.allowFlight = true
-                runTaskLater({ target.allowFlight = false }, 1)
+                Tasks.runTaskLater({ target.allowFlight = false }, 1)
             }
         }, 10, 10)
 

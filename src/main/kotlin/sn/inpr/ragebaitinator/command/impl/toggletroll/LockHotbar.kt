@@ -17,9 +17,7 @@ import sn.inpr.ragebaitinator.type.RbPlayer
     category = CommandInfo.Category.INVENTORY,
     icon = Material.TRIPWIRE_HOOK,
     description = "Stuck with what you've got. Prevents a player from changing their held item.",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT ]
 )
 class LockHotbar : BaseToggleTroll(), PlayerItemHeldSubscriber, PlayerSwapHandItemsSubscriber {
     override fun init(sender: CommandSender, target: RbPlayer, args: Args): Placeholders

@@ -11,7 +11,7 @@ import sn.inpr.ragebaitinator.command.def.Targets
 import sn.inpr.ragebaitinator.gui.def.Selection
 import sn.inpr.ragebaitinator.gui.impl.MainMenu
 import sn.inpr.ragebaitinator.gui.impl.TargetMenu
-import sn.inpr.ragebaitinator.utility.ChatUtil.send
+import sn.inpr.ragebaitinator.utility.Chat.send
 
 @CommandInfo(
     name = "gui",

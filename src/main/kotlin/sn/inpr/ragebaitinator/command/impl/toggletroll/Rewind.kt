@@ -15,9 +15,7 @@ import kotlin.math.absoluteValue
     category = CommandInfo.Category.MOVEMENT,
     icon = Material.RECOVERY_COMPASS,
     description = "Rewinds a player's time (specify a negative speed to move it forward)",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT ]
 )
 class Rewind : BaseToggleTroll() {
     private val speed = param<Int>("Speed", "The amount to decrease the player's time by every tick.", default = 15, range = -1500..1500)

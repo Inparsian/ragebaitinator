@@ -7,7 +7,6 @@ import org.bukkit.block.Block
 import org.bukkit.block.data.Lightable
 import org.bukkit.command.CommandSender
 import org.bukkit.event.block.BlockPlaceEvent
-import sn.inpr.ragebaitinator.Main.Companion.runTaskLater
 import sn.inpr.ragebaitinator.command.def.Args
 import sn.inpr.ragebaitinator.command.def.BaseToggleTroll
 import sn.inpr.ragebaitinator.command.def.CommandInfo
@@ -15,15 +14,14 @@ import sn.inpr.ragebaitinator.listeners.BlockPlaceSubscriber
 import sn.inpr.ragebaitinator.type.Placeholders
 import sn.inpr.ragebaitinator.type.RbPlayer
 import sn.inpr.ragebaitinator.utility.MathUtil
+import sn.inpr.ragebaitinator.utility.Tasks
 
 @CommandInfo(
     name = "snuff",
     category = CommandInfo.Category.WORLD,
     icon = Material.TORCH,
     description = "Torches have to go out eventually!",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT ]
 )
 class Snuff : BaseToggleTroll(), BlockPlaceSubscriber {
     private val seconds = param<Int>("Seconds", "The longest a light lasts. It goes out after somewhere between one second and this (min 2, max 300).", default = 8, range = 2..300)
@@ -52,7 +50,7 @@ class Snuff : BaseToggleTroll(), BlockPlaceSubscriber {
             return
 
         val seconds = getField<Int>(event.player, "seconds") ?: 8
-        runTaskLater({ snuff(block, type) }, MathUtil.random(20L, seconds * 20L))
+        Tasks.runTaskLater({ snuff(block, type) }, MathUtil.random(20L, seconds * 20L))
     }
 
     private fun snuff(block: Block, type: Material) {

@@ -5,12 +5,12 @@ import com.github.retrooper.packetevents.protocol.entity.type.EntityTypes
 import org.bukkit.Location
 import org.bukkit.entity.Creature
 import org.bukkit.entity.Player
-import sn.inpr.ragebaitinator.Main.Companion.runTask
 import sn.inpr.ragebaitinator.command.def.BaseToggleTroll
 import sn.inpr.ragebaitinator.command.def.Param
 import sn.inpr.ragebaitinator.type.Placeholders
 import sn.inpr.ragebaitinator.type.RbPlayer
 import sn.inpr.ragebaitinator.type.rb
+import sn.inpr.ragebaitinator.utility.Tasks
 
 /** A toggle troll that works with mobs in some way */
 abstract class BaseMobTroll : BaseToggleTroll() {
@@ -52,7 +52,7 @@ abstract class BaseSpawnMobTroll : BaseMobTroll() {
         if (!hasPlayer(player))
             return
 
-        runTask {
+        Tasks.runTask {
             val type = getField<EntityType>(player, "type")
             if (type != null) {
                 val bukkitType = org.bukkit.entity.EntityType.valueOf(type.name.key.uppercase())

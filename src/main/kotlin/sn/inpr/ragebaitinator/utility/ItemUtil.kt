@@ -6,8 +6,8 @@ import org.bukkit.inventory.meta.ItemMeta
 
 object ItemUtil {
     fun makeGlow(meta: ItemMeta) {
-        meta.addEnchant(Enchantment.PROTECTION, 1, true);
-        meta.addItemFlags(ItemFlag.HIDE_ENCHANTS);
+        meta.addEnchant(Enchantment.PROTECTION, 1, true)
+        meta.addItemFlags(ItemFlag.HIDE_ENCHANTS)
     }
 
     fun hideTooltips(meta: ItemMeta) {

@@ -31,9 +31,7 @@ import java.util.*
     category = CommandInfo.Category.ILLUSIONS,
     icon = Material.BLACK_BED,
     description = "Zzz...",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT, CommandInfo.Attribute.DEATH
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT, CommandInfo.Attribute.DEATH ]
 )
 class Narcolepsy : BaseToggleTroll(), PlayerMoveSubscriber, PlayerInteractSubscriber, EntityDamageSubscriber {
     private companion object {

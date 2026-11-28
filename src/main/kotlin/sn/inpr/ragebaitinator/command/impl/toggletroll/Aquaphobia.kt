@@ -19,9 +19,7 @@ import sn.inpr.ragebaitinator.type.rb
     category = CommandInfo.Category.SURVIVAL,
     icon = Material.PUFFERFISH,
     description = "Makes a player allergic to water.",
-    attributes = [
-        CommandInfo.Attribute.DEATH, CommandInfo.Attribute.LOGOUT
-    ]
+    attributes = [ CommandInfo.Attribute.DEATH, CommandInfo.Attribute.LOGOUT ]
 )
 class Aquaphobia : BaseToggleTroll(), PlayerMoveSubscriber {
     fun check(player: RbPlayer, block: Block) {

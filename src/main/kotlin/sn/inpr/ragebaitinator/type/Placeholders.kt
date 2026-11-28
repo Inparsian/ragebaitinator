@@ -16,19 +16,20 @@ class Placeholders(val original: String) {
     // These will always be present
     init {
         put("prefix", language.prefix)
-        put("version", Main.instance().description.version)
-        put("plugin", Main.instance().description.name)
+        put("version", Main.plugin.description.version)
+        put("plugin", Main.plugin.description.name)
         put("c1", language.primaryColor)
         put("c2", language.secondaryColor)
         put("c3", language.tertiaryColor)
     }
 
     fun put(key: String, value: String): Placeholders {
-        placeholders[key] = value
-        return this
+        return apply { placeholders[key] = value }
     }
 
-    fun put(key: String, value: Any): Placeholders = put(key, value.toString())
+    fun put(key: String, value: Any): Placeholders {
+        return put(key, value.toString())
+    }
 
     override fun toString(): String = placeholdersRegex.replace(original) { match ->
         placeholders[match.groupValues[1]] ?: match.value

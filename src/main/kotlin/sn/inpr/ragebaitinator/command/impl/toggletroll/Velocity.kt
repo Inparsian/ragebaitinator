@@ -19,9 +19,7 @@ import java.util.*
     category = CommandInfo.Category.COMBAT,
     icon = Material.SPECTRAL_ARROW,
     description = "Magnifies a player's velocity when they take damage.",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT ]
 )
 class Velocity : BaseToggleTroll(), PacketEventSendSubscriber {
     private val multiplier = param<Double>("Multiplier", "The multiplier to apply to the player's velocity", default = 2.0, range = 0.0..5.0)

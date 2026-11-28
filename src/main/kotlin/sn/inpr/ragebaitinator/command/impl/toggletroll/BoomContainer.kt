@@ -17,9 +17,7 @@ import sn.inpr.ragebaitinator.type.RbPlayer
     category = CommandInfo.Category.EXPLOSIVES,
     icon = Material.CHEST,
     description = "Makes the next (or every) container a player opens explode.",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT ]
 )
 class BoomContainer : BaseBoomTroll(), PlayerInteractSubscriber {
     private val persistent = param<Boolean>("Persistent", "Should this continue to be active after the player opens a container?", default = false)

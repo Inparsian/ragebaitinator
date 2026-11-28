@@ -15,9 +15,7 @@ import sn.inpr.ragebaitinator.type.RbPlayer
     category = CommandInfo.Category.SURVIVAL,
     icon = Material.GLISTERING_MELON_SLICE,
     description = "It's like always being low on hunger!",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT ]
 )
 class NoHeal : BaseToggleTroll(), EntityRegainHealthSubscriber {
     override fun init(sender: CommandSender, target: RbPlayer, args: Args): Placeholders

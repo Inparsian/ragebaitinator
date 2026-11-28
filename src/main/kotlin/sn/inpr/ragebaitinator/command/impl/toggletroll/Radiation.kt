@@ -24,9 +24,7 @@ import sn.inpr.ragebaitinator.utility.Reflection
     category = CommandInfo.Category.HAZARDS,
     icon = Material.GLOWSTONE_DUST,
     description = "Makes a player radioactive, slowly killing all players, animals, and plants around them.",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT ]
 )
 class Radiation : BaseToggleTroll() {
     private val playersParam = param<Boolean>("Players", "Whether or not to hurt players.", default = true)

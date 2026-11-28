@@ -20,9 +20,7 @@ import sn.inpr.ragebaitinator.utility.MathUtil
     category = CommandInfo.Category.WORLD,
     icon = Material.CRACKED_STONE_BRICKS,
     description = "Naturally \"breaks\" blocks around a player.",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT ]
 )
 class Crumble : BaseToggleTroll() {
     private val local = param<Boolean>("Local", "Whether this should only be visible to the player.", default = true)

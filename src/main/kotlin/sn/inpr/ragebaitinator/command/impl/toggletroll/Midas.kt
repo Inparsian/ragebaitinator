@@ -19,9 +19,7 @@ import kotlin.math.floor
     category = CommandInfo.Category.ILLUSIONS,
     icon = Material.GOLD_BLOCK,
     description = "Everything they touch turns to gold. Well, the floor does.",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT ]
 )
 class Midas : BaseToggleTroll(), PlayerMoveSubscriber {
     private val local = param<Boolean>("Local", "Whether this should only be visible to the player.", default = true)

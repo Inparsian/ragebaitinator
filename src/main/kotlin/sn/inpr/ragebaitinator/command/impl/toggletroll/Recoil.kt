@@ -16,9 +16,7 @@ import sn.inpr.ragebaitinator.type.asRb
     category = CommandInfo.Category.COMBAT,
     icon = Material.CROSSBOW,
     description = "Bows were not meant to be this powerful. Every bow or crossbow shot kicks the shooter backwards.",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT, CommandInfo.Attribute.DEATH
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT, CommandInfo.Attribute.DEATH ]
 )
 class Recoil : BaseToggleTroll(), EntityShootBowSubscriber {
     private val strength = param<Double>("Strength", "How hard every shot kicks them back (min 0.1, max 5).", default = 1.0, range = 0.1..5.0)

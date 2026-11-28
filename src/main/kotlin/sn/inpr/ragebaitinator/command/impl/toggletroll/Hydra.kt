@@ -3,7 +3,6 @@ package sn.inpr.ragebaitinator.command.impl.toggletroll
 import org.bukkit.Material
 import org.bukkit.command.CommandSender
 import org.bukkit.event.entity.EntityDeathEvent
-import sn.inpr.ragebaitinator.Main.Companion.runTaskLater
 import sn.inpr.ragebaitinator.command.def.Args
 import sn.inpr.ragebaitinator.command.def.BaseToggleTroll
 import sn.inpr.ragebaitinator.command.def.CommandInfo
@@ -11,15 +10,14 @@ import sn.inpr.ragebaitinator.listeners.EntityDeathSubscriber
 import sn.inpr.ragebaitinator.type.EntitySnapshot
 import sn.inpr.ragebaitinator.type.Placeholders
 import sn.inpr.ragebaitinator.type.RbPlayer
+import sn.inpr.ragebaitinator.utility.Tasks
 
 @CommandInfo(
     name = "hydra",
     category = CommandInfo.Category.HAZARDS,
     icon = Material.DRAGON_HEAD,
     description = "Hail Hydra!",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT ]
 )
 class Hydra : BaseToggleTroll(), EntityDeathSubscriber {
     override fun init(sender: CommandSender, target: RbPlayer, args: Args): Placeholders
@@ -33,7 +31,7 @@ class Hydra : BaseToggleTroll(), EntityDeathSubscriber {
             val snapshot = EntitySnapshot(event.entity)
             val location = event.entity.location
             val type = event.entityType
-            runTaskLater({
+            Tasks.runTaskLater({
                 repeat(2) {
                     val new = event.entity.world.spawnEntity(location, type)
                     snapshot.restoreOn(new)

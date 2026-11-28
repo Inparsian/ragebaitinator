@@ -17,9 +17,7 @@ import sn.inpr.ragebaitinator.type.RbPlayer
     category = CommandInfo.Category.SURVIVAL,
     icon = Material.RESPAWN_ANCHOR,
     description = "Prevents a player from respawning.",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT ]
 )
 class NoRespawn : BaseToggleTroll(), PacketEventReceiveSubscriber {
     override fun init(sender: CommandSender, target: RbPlayer, args: Args): Placeholders

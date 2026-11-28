@@ -15,9 +15,7 @@ import sn.inpr.ragebaitinator.type.RbPlayer
     category = CommandInfo.Category.SURVIVAL,
     icon = Material.EXPERIENCE_BOTTLE,
     description = "Death and taxes. Takes a cut out of every XP orb a player collects.",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT ]
 )
 class Taxman : BaseToggleTroll(), PlayerExpChangeSubscriber {
     private val rate = param<Double>("Rate", "The fraction (0 to 1) of every XP gain that gets taxed.", default = 0.5, range = 0.0..1.0)

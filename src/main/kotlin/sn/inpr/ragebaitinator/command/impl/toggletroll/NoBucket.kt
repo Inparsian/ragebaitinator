@@ -18,9 +18,7 @@ import sn.inpr.ragebaitinator.type.RbPlayer
     category = CommandInfo.Category.WORLD,
     icon = Material.BUCKET,
     description = "Prevents a player from emptying or filling buckets.",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT ]
 )
 class NoBucket : BaseToggleTroll(), PlayerBucketEmptySubscriber, PlayerBucketFillSubscriber {
     private val empty = param<Boolean>("Empty", "Should the player be prevented from emptying buckets?", default = true)

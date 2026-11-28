@@ -18,35 +18,15 @@ import sn.inpr.ragebaitinator.integrations.PAPI
 import sn.inpr.ragebaitinator.integrations.PAPIExpansion
 import sn.inpr.ragebaitinator.listeners.BukkitEventListener
 import sn.inpr.ragebaitinator.listeners.PacketListener
-import sn.inpr.ragebaitinator.type.RandomTimer
 import sn.inpr.ragebaitinator.utility.TimeUtil
 
 class Main : JavaPlugin() {
     companion object {
         var configuration = Config()
         var language: LanguageConfig = LanguageConfig()
+        val plugin get() = getPlugin(Main::class.java)
 
-        fun instance() = getPlugin(Main::class.java)
-
-        fun makeKey(key: String) = NamespacedKey(instance(), key)
-
-        fun runTask(runnable: Runnable)
-        = instance().let { Bukkit.getScheduler().runTask(it, runnable) }
-
-        fun runTaskAsync(runnable: Runnable)
-        = instance().let { Bukkit.getScheduler().runTaskAsynchronously(it, runnable) }
-
-        fun runTaskIfNotPrimaryThread(runnable: Runnable)
-        = if (!Bukkit.isPrimaryThread()) runTask(runnable) else runnable.run()
-
-        fun runTaskLater(runnable: Runnable, delay: Long)
-        = instance().let { Bukkit.getScheduler().runTaskLater(it, runnable, delay) }
-
-        fun runTaskTimer(runnable: Runnable, delay: Long, period: Long)
-        = instance().let { Bukkit.getScheduler().runTaskTimer(it, runnable, delay, period) }
-
-        fun runTaskRandomTimer(runnable: Runnable, delay: Long, minTicks: Long, maxTicks: Long)
-        = RandomTimer(instance(), runnable, minTicks, maxTicks, delay)
+        fun namespacedKey(key: String) = NamespacedKey(plugin, key)
     }
 
     private var listener: PacketListenerAbstract? = null
@@ -89,8 +69,7 @@ class Main : JavaPlugin() {
 
     override fun onDisable() {
         for (command in CommandManager.commands) {
-            if (command is BaseToggleTroll)
-                command.clearPlayers()
+            (command as? BaseToggleTroll)?.clearPlayers()
             command.onDisable()
         }
 

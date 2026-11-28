@@ -23,9 +23,7 @@ import sn.inpr.ragebaitinator.type.refreshFor
     category = CommandInfo.Category.ILLUSIONS,
     icon = Material.DEAD_BUSH,
     description = "Where did everyone go?",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT ]
 )
 class Deserted : BaseToggleTroll(), PacketEventSendSubscriber, AsyncPlayerChatSubscriber {
     override fun init(sender: CommandSender, target: RbPlayer, args: Args): Placeholders {

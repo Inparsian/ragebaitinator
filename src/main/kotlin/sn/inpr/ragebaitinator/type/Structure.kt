@@ -12,21 +12,22 @@ class Structure {
     val vectors: List<Vector> get() = blocks.map { it.second }
 
     fun add(material: Material, vector: Vector): Structure {
-        blocks.add(Pair(material, vector))
-        return this
+        return apply { blocks.add(Pair(material, vector)) }
     }
 
     fun add(material: Material, x: Int, y: Int, z: Int): Structure {
-        blocks.add(Pair(material, Vector(x, y, z)))
-        return this
+        return apply { blocks.add(Pair(material, Vector(x, y, z))) }
     }
 
-    fun intersects(location: Location): Boolean
-        = blocks.any { location.clone().add(it.second).block.type != Material.AIR }
+    fun intersects(location: Location): Boolean {
+        return blocks.any { location.clone().add(it.second).block.type != Material.AIR }
+    }
 
     fun build(owner: String, location: Location) {
         Blocks.place(owner, blocks.map { [material, vector] -> location.clone().add(vector).block to material })
     }
 
-    fun rollback(owner: String) = Blocks.release(owner)
+    fun rollback(owner: String) {
+        Blocks.release(owner)
+    }
 }

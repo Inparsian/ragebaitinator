@@ -7,13 +7,13 @@ import org.bukkit.command.CommandSender
 import org.bukkit.entity.Player
 import org.bukkit.event.entity.EntityDamageEvent
 import org.bukkit.util.Vector
-import sn.inpr.ragebaitinator.Main.Companion.runTaskLater
 import sn.inpr.ragebaitinator.command.def.*
 import sn.inpr.ragebaitinator.database.Blocks
 import sn.inpr.ragebaitinator.listeners.EntityDamageSubscriber
 import sn.inpr.ragebaitinator.type.Placeholders
 import sn.inpr.ragebaitinator.type.RbPlayer
 import sn.inpr.ragebaitinator.utility.LocationUtil
+import sn.inpr.ragebaitinator.utility.Tasks
 import java.util.*
 import kotlin.math.absoluteValue
 
@@ -22,9 +22,7 @@ import kotlin.math.absoluteValue
     category = CommandInfo.Category.WORLD,
     icon = Material.SUSPICIOUS_SAND,
     description = "Conjures a sinkhole beneath a player.",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT, CommandInfo.Attribute.DEATH
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT, CommandInfo.Attribute.DEATH ]
 )
 class Sinkhole : BaseToggleTroll(), EntityDamageSubscriber {
     // unique per sinkhole, so a delayed release can't touch the blocks of a later sinkhole on the same player
@@ -65,7 +63,7 @@ class Sinkhole : BaseToggleTroll(), EntityDamageSubscriber {
             return
 
         Blocks.place(owner, blocks.map { it to Material.AIR })
-        runTaskLater({ Blocks.release(owner, blocks) }, 60L)
+        Tasks.runTaskLater({ Blocks.release(owner, blocks) }, 60L)
     }
 
     override fun init(sender: CommandSender, target: RbPlayer, args: Args): Placeholders {

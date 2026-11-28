@@ -23,9 +23,7 @@ import java.util.concurrent.ConcurrentHashMap
     category = CommandInfo.Category.ILLUSIONS,
     icon = Material.ZOMBIE_HEAD,
     description = "Everything is a creeper! Every mob looks like another kind of mob to a player. Nobody else sees it.",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT ]
 )
 class MobMask : BaseMobTroll(), PacketEventSendSubscriber {
     private val type = mobParam("Type", "The mob that every other mob looks like.")

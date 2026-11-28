@@ -17,9 +17,7 @@ import sn.inpr.ragebaitinator.utility.LocationUtil
     category = CommandInfo.Category.HAZARDS,
     icon = Material.POISONOUS_POTATO,
     description = "Why does everybody hate me? Is it because I'm ugly?",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT ]
 )
 class Repel : BaseToggleTroll() {
     override fun init(sender: CommandSender, target: RbPlayer, args: Args): Placeholders {

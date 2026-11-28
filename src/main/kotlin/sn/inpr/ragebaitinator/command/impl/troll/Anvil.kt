@@ -8,7 +8,6 @@ import org.bukkit.entity.FallingBlock
 import org.bukkit.event.entity.EntityChangeBlockEvent
 import org.bukkit.event.player.PlayerMoveEvent
 import org.bukkit.material.MaterialData
-import sn.inpr.ragebaitinator.Main.Companion.runTaskLater
 import sn.inpr.ragebaitinator.command.def.Args
 import sn.inpr.ragebaitinator.command.def.BaseTroll
 import sn.inpr.ragebaitinator.command.def.CommandInfo
@@ -20,6 +19,7 @@ import sn.inpr.ragebaitinator.type.RbPlayer
 import sn.inpr.ragebaitinator.type.rb
 import sn.inpr.ragebaitinator.utility.LocationUtil
 import sn.inpr.ragebaitinator.utility.PlayerUtil
+import sn.inpr.ragebaitinator.utility.Tasks
 
 @CommandInfo(
     name = "anvil",
@@ -62,7 +62,7 @@ class Anvil : BaseTroll(), PlayerMoveSubscriber, EntityChangeBlockSubscriber {
         val anvil: FallingBlock = target.world.getBlockAt(anvilLocation).world.spawnFallingBlock(anvilLocation, MaterialData(Material.ANVIL))
         target.teleport(target.location)
         anvils[anvil] = target
-        runTaskLater({ thwomp(anvil) }, 25)
+        Tasks.runTaskLater({ thwomp(anvil) }, 25)
         return placeholdersOr("init", "%prefix% %c2%Dropped an anvil on %c1%%player%", target)
     }
 

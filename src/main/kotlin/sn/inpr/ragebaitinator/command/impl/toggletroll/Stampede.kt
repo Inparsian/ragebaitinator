@@ -25,9 +25,7 @@ import java.lang.reflect.Method
     category = CommandInfo.Category.HAZARDS,
     icon = Material.COW_SPAWN_EGG,
     description = "Unleashes a herd of cows on a player.",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT, CommandInfo.Attribute.DEATH
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT, CommandInfo.Attribute.DEATH ]
 )
 class Stampede : BaseToggleTroll(), EntityDamageSubscriber {
     companion object {

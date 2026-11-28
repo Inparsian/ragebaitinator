@@ -21,12 +21,12 @@ import org.bukkit.event.player.PlayerInteractEvent
 import org.bukkit.event.player.PlayerTeleportEvent
 import org.bukkit.inventory.ItemStack
 import org.bukkit.util.Vector
-import sn.inpr.ragebaitinator.Main.Companion.runTask
 import sn.inpr.ragebaitinator.command.def.*
 import sn.inpr.ragebaitinator.listeners.*
 import sn.inpr.ragebaitinator.type.*
 import sn.inpr.ragebaitinator.utility.LocationUtil
 import sn.inpr.ragebaitinator.utility.Reflection
+import sn.inpr.ragebaitinator.utility.Tasks
 import kotlin.math.absoluteValue
 
 @CommandInfo(
@@ -34,9 +34,7 @@ import kotlin.math.absoluteValue
     category = CommandInfo.Category.ILLUSIONS,
     icon = Material.POTATO,
     description = "Oh hi, how are you holding up? Because I'M A POTATO.",
-    attributes = [
-        CommandInfo.Attribute.DEATH, CommandInfo.Attribute.LOGOUT
-    ]
+    attributes = [ CommandInfo.Attribute.DEATH, CommandInfo.Attribute.LOGOUT ]
 )
 class Potato : BaseToggleTroll(),
     PlayerTeleportMonitorSubscriber,
@@ -214,7 +212,7 @@ class Potato : BaseToggleTroll(),
         if (event.packetType == PacketType.Play.Server.SPAWN_ENTITY) {
             val potato = getField<Pair<Item, PlayerSnapshot>>(uuid, "potato")?.first
             if (potato != null && WrapperPlayServerSpawnEntity(event).entityId == potato.entityId)
-                runTask {
+                Tasks.runTask {
                     val owner = Bukkit.getPlayer(uuid) ?: return@runTask
                     if (potato.isValid)
                         PacketEvents.getAPI().playerManager.sendPacket(owner, WrapperPlayServerCamera(potato.entityId))

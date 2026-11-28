@@ -136,18 +136,16 @@ class EntitySnapshot(val entity: Entity) {
     fun capture() {
         val methods = getGetterMethods()
 
-        methods.forEach { field -> runCatching {
-            fields[field.name] = Field(entity,field.method.invoke(entity))
+        methods.forEach { [name, method] -> val _ = runCatching {
+            fields[name] = Field(entity, method.invoke(entity))
         }}
     }
 
     fun restoreOn(targetEntity: Entity) {
         val methods = getSetterMethods()
 
-        methods.forEach { fieldMethod -> runCatching {
-            fieldMethod.method.invoke(targetEntity, fields[fieldMethod.name]?.value)
+        methods.forEach { [name, method] -> val _ = runCatching {
+            method.invoke(targetEntity, fields[name]?.value)
         }}
     }
-
-    fun restore() = restoreOn(entity)
 }

@@ -31,7 +31,7 @@ class Creep : BaseTroll(), EntityDamageSubscriber, EntityExplodeSubscriber {
 
     override val syntax = withTarget(harmless)
 
-    val markKey = Main.makeKey("ragebaitinatorCreepTroll")
+    val markKey = Main.namespacedKey("ragebaitinatorCreepTroll")
 
     fun mark(entity: Entity, harmless: Boolean)
         = entity.persistentDataContainer.set(markKey, PersistentDataType.BOOLEAN, harmless)

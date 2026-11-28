@@ -19,8 +19,8 @@ class PacketListener : PacketListenerAbstract(PacketListenerPriority.HIGH) {
         if (event == null || event.isCancelled)
             return
 
-        for (command in CommandManager.commands) {
-            if (command is PacketEventSendSubscriber) command.onPacketSend(event)
+        for (command in CommandManager.commands.filterIsInstance<PacketEventSendSubscriber>()) {
+            command.onPacketSend(event)
         }
     }
 
@@ -28,8 +28,8 @@ class PacketListener : PacketListenerAbstract(PacketListenerPriority.HIGH) {
         if (event == null || event.isCancelled)
             return
 
-        for (command in CommandManager.commands) {
-            if (command is PacketEventReceiveSubscriber) command.onPacketReceive(event)
+        for (command in CommandManager.commands.filterIsInstance<PacketEventReceiveSubscriber>()) {
+            command.onPacketReceive(event)
         }
     }
 }

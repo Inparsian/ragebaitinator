@@ -18,9 +18,7 @@ import sn.inpr.ragebaitinator.type.RbPlayer
     category = CommandInfo.Category.WORLD,
     icon = Material.BEDROCK,
     description = "Prevents a player from making block changes.",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT ]
 )
 class NoChanges : BaseToggleTroll(), BlockBreakSubscriber, BlockPlaceSubscriber {
     private val breakParam = param<Boolean>("Break", "Should the player be prevented from breaking blocks?", default = true)

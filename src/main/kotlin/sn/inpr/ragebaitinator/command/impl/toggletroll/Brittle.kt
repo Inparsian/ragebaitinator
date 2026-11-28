@@ -17,9 +17,7 @@ import sn.inpr.ragebaitinator.utility.PlayerUtil
     category = CommandInfo.Category.COMBAT,
     icon = Material.GLASS,
     description = "Kills a player next time they take damage.",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT, CommandInfo.Attribute.DEATH
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT, CommandInfo.Attribute.DEATH ]
 )
 class Brittle : BaseToggleTroll(), EntityDamageSubscriber {
     override fun init(sender: CommandSender, target: RbPlayer, args: Args): Placeholders

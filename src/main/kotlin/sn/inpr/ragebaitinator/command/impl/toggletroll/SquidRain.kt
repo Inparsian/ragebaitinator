@@ -7,7 +7,6 @@ import org.bukkit.entity.Squid
 import org.bukkit.event.entity.EntityDamageEvent
 import org.bukkit.persistence.PersistentDataType
 import sn.inpr.ragebaitinator.Main
-import sn.inpr.ragebaitinator.Main.Companion.runTaskLater
 import sn.inpr.ragebaitinator.command.def.Args
 import sn.inpr.ragebaitinator.command.def.BaseToggleTroll
 import sn.inpr.ragebaitinator.command.def.CommandInfo
@@ -15,18 +14,17 @@ import sn.inpr.ragebaitinator.listeners.EntityDamageSubscriber
 import sn.inpr.ragebaitinator.type.Placeholders
 import sn.inpr.ragebaitinator.type.RbPlayer
 import sn.inpr.ragebaitinator.utility.MathUtil
+import sn.inpr.ragebaitinator.utility.Tasks
 
 @CommandInfo(
     name = "squidrain",
     category = CommandInfo.Category.HAZARDS,
     icon = Material.INK_SAC,
     description = "Rains squids upon a player.",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT ]
 )
 class SquidRain : BaseToggleTroll(), EntityDamageSubscriber {
-    val markKey = Main.makeKey("ragebaitinatorSquidRain")
+    val markKey = Main.namespacedKey("ragebaitinatorSquidRain")
 
     // Keep track of what squids are our doing instead of just making them invulnerable
     // The latter could potentially produce permanent immortal squids, we do not want that
@@ -40,7 +38,7 @@ class SquidRain : BaseToggleTroll(), EntityDamageSubscriber {
             val [x, y, z] = Triple(MathUtil.rcos(yaw) * distance, 14.0, MathUtil.rsin(yaw) * distance)
             val squid = target.world.spawn(target.location.add(x, y, z), Squid::class.java)
             mark(squid)
-            runTaskLater(squid::remove, 100)
+            Tasks.runTaskLater(squid::remove, 100)
         }, 0, 2)
 
         return placeholdersOr("init", "%prefix% %c1%%player% %c2%is now in an area with a 100% chance of squid rain", target)

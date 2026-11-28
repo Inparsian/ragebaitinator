@@ -16,9 +16,7 @@ import sn.inpr.ragebaitinator.utility.MathUtil
     category = CommandInfo.Category.ILLUSIONS,
     icon = Material.REDSTONE,
     description = "It's probably nothing. Every so often, a player's health bar says they're about to die.",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT, CommandInfo.Attribute.DEATH
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT, CommandInfo.Attribute.DEATH ]
 )
 class Hypochondriac : BaseToggleTroll() {
     override fun init(sender: CommandSender, target: RbPlayer, args: Args): Placeholders {

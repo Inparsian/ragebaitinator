@@ -3,15 +3,15 @@ package sn.inpr.ragebaitinator.command.impl.main
 import org.bukkit.command.Command
 import org.bukkit.command.CommandSender
 import sn.inpr.ragebaitinator.Main.Companion.configuration
-import sn.inpr.ragebaitinator.Main.Companion.runTaskAsync
 import sn.inpr.ragebaitinator.command.def.Args
 import sn.inpr.ragebaitinator.command.def.BaseCommand
 import sn.inpr.ragebaitinator.command.def.CommandInfo
 import sn.inpr.ragebaitinator.command.def.PlayerName
 import sn.inpr.ragebaitinator.database.CommandHistory
 import sn.inpr.ragebaitinator.type.Placeholders
-import sn.inpr.ragebaitinator.utility.ChatUtil.send
+import sn.inpr.ragebaitinator.utility.Chat.send
 import sn.inpr.ragebaitinator.utility.MathUtil
+import sn.inpr.ragebaitinator.utility.Tasks
 import sn.inpr.ragebaitinator.utility.TimeUtil
 
 @CommandInfo(
@@ -30,7 +30,7 @@ class History : BaseCommand() {
     private val pageSize: Int get() = configuration.intOr("commands.history.pageSize", 10)
 
     override fun process(sender: CommandSender, command: Command, label: String, args: Args) {
-        runTaskAsync {
+        Tasks.runTaskAsync {
             val who = args[player]?.value
             val history = if (who != null) {
                 if (who == "!!") {
@@ -51,12 +51,12 @@ class History : BaseCommand() {
             val paginated = history.chunked(pageSize)[page - 1]
 
             if (paginated.isNotEmpty()) {
-                val items = paginated.map {
-                    val date = TimeUtil.epochToDate(it.timestamp)
-                    val sender = it.playerName.replace("!!", "&dServer")
+                val items = paginated.map { [playerName, command1, timestamp] ->
+                    val date = TimeUtil.epochToDate(timestamp)
+                    val sender = playerName.replace("!!", "&dServer")
                     Placeholders("commands.history.item", "%c3%- %c2%%sender%: %c1%/%command% &8(%date%)")
                         .put("sender", sender)
-                        .put("command", it.command)
+                        .put("command", command1)
                         .put("date", date)
                         .toString()
                 }

@@ -18,9 +18,7 @@ import sn.inpr.ragebaitinator.utility.TextTransform
     category = CommandInfo.Category.CHAT,
     icon = Material.NAME_TAG,
     description = "Fat-fingers a player's commands. Was that /hmoe or /home?",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT ]
 )
 class Typo : BaseToggleTroll(), PlayerCommandPreprocessSubscriber {
     private val chance = param<Double>("Chance", "The chance (0 to 1) of any given command getting a typo.", default = 0.4, range = 0.0..1.0)
@@ -37,7 +35,7 @@ class Typo : BaseToggleTroll(), PlayerCommandPreprocessSubscriber {
 
     // never mangle our own command, or there'd be no way to turn this off
     private fun isOwnCommand(label: String): Boolean {
-        val own = Main.instance().getCommand("ragebaitinator") ?: return false
+        val own = Main.plugin.getCommand("ragebaitinator") ?: return false
         val name = label.substringAfter(':').lowercase()
         return name == own.name || name in own.aliases
     }

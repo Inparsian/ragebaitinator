@@ -7,7 +7,6 @@ import org.bukkit.event.block.Action
 import org.bukkit.event.block.BlockBreakEvent
 import org.bukkit.event.entity.EntityDamageByEntityEvent
 import org.bukkit.event.player.PlayerInteractEvent
-import sn.inpr.ragebaitinator.Main
 import sn.inpr.ragebaitinator.command.def.Args
 import sn.inpr.ragebaitinator.command.def.BaseToggleTroll
 import sn.inpr.ragebaitinator.command.def.CommandInfo
@@ -17,15 +16,14 @@ import sn.inpr.ragebaitinator.listeners.PlayerInteractSubscriber
 import sn.inpr.ragebaitinator.type.Placeholders
 import sn.inpr.ragebaitinator.type.RbPlayer
 import sn.inpr.ragebaitinator.utility.MathUtil
+import sn.inpr.ragebaitinator.utility.Tasks
 
 @CommandInfo(
     name = "butterfingers",
     category = CommandInfo.Category.INVENTORY,
     icon = Material.SLIME_BALL,
     description = "Greasy hands. The item a player is holding sometimes flies out of their hand when they swing, mine or attack.",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT ]
 )
 class Butterfingers : BaseToggleTroll(), PlayerInteractSubscriber, BlockBreakSubscriber, EntityDamageByEntitySubscriber {
     private val chance = param<Double>("Chance", "The chance that an action makes them drop their item (min 0, max 1).", default = 0.1, range = 0.0..1.0)
@@ -55,7 +53,7 @@ class Butterfingers : BaseToggleTroll(), PlayerInteractSubscriber, BlockBreakSub
             return
 
         // not in the middle of the event, which might still be using that item
-        Main.runTask {
+        Tasks.runTask {
             val held = player.inventory.itemInMainHand
             if (!player.isOnline || held.type.isAir)
                 return@runTask

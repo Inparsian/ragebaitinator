@@ -12,7 +12,7 @@ import sn.inpr.ragebaitinator.database.CommandHistory
 import sn.inpr.ragebaitinator.gui.CommandHistorySubscriber
 import sn.inpr.ragebaitinator.gui.GuiHandler
 import sn.inpr.ragebaitinator.type.Placeholders
-import sn.inpr.ragebaitinator.utility.ChatUtil.send
+import sn.inpr.ragebaitinator.utility.Chat.send
 import sn.inpr.ragebaitinator.utility.Reflection
 
 object CommandManager : CommandExecutor, TabCompleter {
@@ -55,10 +55,13 @@ object CommandManager : CommandExecutor, TabCompleter {
         info("Registered ${commands.size} commands")
     }
 
-    fun getCommand(name: String): BaseCommand?
-        = commands.firstOrNull { it.info.name.equals(name, true) }
-    fun getAllowedCommand(name: String, sender: CommandSender)
-        = commands.firstOrNull { it.info.name.equals(name, true) && it.hasPermission(sender) }
+    fun getCommand(name: String): BaseCommand? {
+        return commands.firstOrNull { it.info.name.equals(name, true) }
+    }
+
+    fun getAllowedCommand(name: String, sender: CommandSender): BaseCommand? {
+        return commands.firstOrNull { it.info.name.equals(name, true) && it.hasPermission(sender) }
+    }
 
     override fun onCommand(sender: CommandSender, command: Command, label: String, args: Array<out String>): Boolean {
         if (args.isNotEmpty() && commands.any { it.info.name == args.first() }) {

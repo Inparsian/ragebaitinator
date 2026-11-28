@@ -12,7 +12,6 @@ import org.bukkit.Bukkit
 import org.bukkit.Material
 import org.bukkit.World
 import org.bukkit.command.CommandSender
-import sn.inpr.ragebaitinator.Main
 import sn.inpr.ragebaitinator.command.def.Args
 import sn.inpr.ragebaitinator.command.def.BaseToggleTroll
 import sn.inpr.ragebaitinator.command.def.CommandInfo
@@ -22,6 +21,7 @@ import sn.inpr.ragebaitinator.type.Placeholders
 import sn.inpr.ragebaitinator.type.RbPlayer
 import sn.inpr.ragebaitinator.type.rb
 import sn.inpr.ragebaitinator.utility.MathUtil
+import sn.inpr.ragebaitinator.utility.Tasks
 import java.util.*
 
 @CommandInfo(
@@ -29,9 +29,7 @@ import java.util.*
     category = CommandInfo.Category.WORLD,
     icon = Material.LIGHTNING_ROD,
     description = "The perfect weather for sulking.",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT, CommandInfo.Attribute.DEATH
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT, CommandInfo.Attribute.DEATH ]
 )
 class Storm : BaseToggleTroll(), PacketEventSendSubscriber {
     private val interval = param<Double>("Interval", "About how many seconds are between lightning flashes (min 1, max 60). Set to 0 for no lightning.", default = 8.0)
@@ -109,7 +107,7 @@ class Storm : BaseToggleTroll(), PacketEventSendSubscriber {
 
         // switching worlds makes a new level for the client, which starts out clear
         if (event.packetType == PacketType.Play.Server.RESPAWN) {
-            Main.runTaskLater({
+            Tasks.runTaskLater({
                 val player = Bukkit.getPlayer(uuid)
                 if (player != null && hasPlayer(uuid)) brew(player.rb)
             }, 2)

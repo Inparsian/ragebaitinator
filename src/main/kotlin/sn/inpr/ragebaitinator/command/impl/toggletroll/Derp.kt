@@ -15,9 +15,7 @@ import sn.inpr.ragebaitinator.utility.MathUtil
     category = CommandInfo.Category.ILLUSIONS,
     icon = Material.SKELETON_SKULL,
     description = "Something is off about their neck. Makes a player's head spasm every so often.",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT ]
 )
 class Derp : BaseToggleTroll() {
     private val interval = param<Double>("Interval", "The amount of seconds between each spasm (min 0.1, max 10).", default = 2.0, range = 0.1..10.0)

@@ -15,9 +15,7 @@ import sn.inpr.ragebaitinator.utility.TextTransform
     category = CommandInfo.Category.CHAT,
     icon = Material.COMMAND_BLOCK,
     description = "I'm in. Turns a player's chat messages into MD5 hashes.",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ],
+    attributes = [ CommandInfo.Attribute.LOGOUT ],
     incompatible = [ "stutter", "pirate", "uwu", "oink", "garble", "mock", "leet", "clap", "backwards", "yell", "censor" ]
 )
 class Haxorman : BaseChatTroll() {

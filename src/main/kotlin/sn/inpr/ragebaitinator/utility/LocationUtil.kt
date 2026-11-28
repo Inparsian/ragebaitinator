@@ -22,25 +22,29 @@ object LocationUtil {
         return Vector(-rsin(yaw) * distance, 0.0, rcos(yaw) * distance)
     }
 
-    fun vectorRelativeYaw(player: RbPlayer, radians: Int, distance: Double): Vector
-        = vectorRelativeYaw(player.location.yaw, radians, distance)
+    fun vectorRelativeYaw(player: RbPlayer, radians: Int, distance: Double): Vector {
+        return vectorRelativeYaw(player.location.yaw, radians, distance)
+    }
 
-    fun vectorRelativeYaw(entity: Entity, radians: Int, distance: Double): Vector
-        = vectorRelativeYaw(entity.location.yaw, radians, distance)
+    fun vectorRelativeYaw(entity: Entity, radians: Int, distance: Double): Vector {
+        return vectorRelativeYaw(entity.location.yaw, radians, distance)
+    }
 
-    fun locationRelativeYaw(player: RbPlayer, radians: Int, distance: Double): Location
-        = vectorRelativeYaw(player, radians, distance).toLocation(player.world).add(player.location)
+    fun locationRelativeYaw(player: RbPlayer, radians: Int, distance: Double): Location {
+        return vectorRelativeYaw(player, radians, distance).toLocation(player.world).add(player.location)
+    }
 
-    fun locationRelativeYaw(entity: Entity, radians: Int, distance: Double): Location
-        = vectorRelativeYaw(entity, radians, distance).toLocation(entity.world).add(entity.location)
+    fun locationRelativeYaw(entity: Entity, radians: Int, distance: Double): Location {
+        return vectorRelativeYaw(entity, radians, distance).toLocation(entity.world).add(entity.location)
+    }
 
-    fun chunkify(vector: Vector): Vector = Vector(
-        vector.x.toInt() shr 4,
-        vector.y.toInt(),
-        vector.z.toInt() shr 4
-    )
+    fun chunkify(vector: Vector): Vector {
+        return Vector(vector.x.toInt() shr 4, vector.y.toInt(), vector.z.toInt() shr 4)
+    }
 
-    fun chunkify(location: Location): Vector = chunkify(location.toVector())
+    fun chunkify(location: Location): Vector {
+        return chunkify(location.toVector())
+    }
 
     fun blockify(location: Location, pointFive: Boolean): Location {
         val factor = if (pointFive) 0.5 else 0.0

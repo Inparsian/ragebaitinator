@@ -26,7 +26,7 @@ object TimeUtil {
         nanoTime >= 1_000_000_000 -> "${nanoTime / 1_000_000_000}s"
         nanoTime >= 1_000_000 -> "${nanoTime / 1_000_000}ms"
         nanoTime >= 1_000 -> "${nanoTime / 1_000}us"
-        else -> "0ns"
+        else -> "${nanoTime}ns"
     }
 
     fun epochToDate(epoch: Long): String = SimpleDateFormat("MM/dd/yyyy HH:mm:ss").format(Date(epoch))

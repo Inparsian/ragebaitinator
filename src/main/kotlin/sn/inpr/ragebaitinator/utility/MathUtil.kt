@@ -32,5 +32,4 @@ object MathUtil {
     fun random(min: Long, max: Long): Long = min + ((max - min) * Math.random()).toLong()
     fun random(min: Float, max: Float): Float = min + (max - min) * Math.random().toFloat()
     fun randomBool(threshold: Double = 0.5): Boolean = Math.random() < threshold
-    fun randomBool(): Boolean = randomBool(0.5)
 }

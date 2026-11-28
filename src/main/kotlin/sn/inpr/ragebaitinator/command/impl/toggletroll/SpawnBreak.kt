@@ -15,9 +15,7 @@ import sn.inpr.ragebaitinator.type.RbPlayer
     category = CommandInfo.Category.HAZARDS,
     icon = Material.ZOMBIE_SPAWN_EGG,
     description = "Makes the next (or every) block a player breaks spawn a mob.",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT ]
 )
 class SpawnBreak : BaseSpawnMobTroll(), BlockBreakSubscriber {
     private val type = mobParam("Type", "The mob to spawn.")

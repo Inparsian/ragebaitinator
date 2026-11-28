@@ -5,12 +5,11 @@ import org.bukkit.command.CommandSender
 import sn.inpr.ragebaitinator.Main.Companion.language
 import sn.inpr.ragebaitinator.command.CommandManager
 import sn.inpr.ragebaitinator.command.def.*
-import sn.inpr.ragebaitinator.utility.ChatUtil.send
+import sn.inpr.ragebaitinator.utility.Chat.send
 
 @CommandInfo(
     name = "pardon",
-    description = "Disables all persistent trolls for a player.",
-    aliases = ["stop"],
+    description = "Disables all persistent trolls for a player."
 )
 class Pardon : BaseCommand() {
     private val target = required<Targets>("")

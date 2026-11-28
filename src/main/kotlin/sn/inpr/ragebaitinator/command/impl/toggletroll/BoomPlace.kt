@@ -15,9 +15,7 @@ import sn.inpr.ragebaitinator.type.RbPlayer
     category = CommandInfo.Category.EXPLOSIVES,
     icon = Material.COBBLESTONE,
     description = "Makes the next (or every) block a player places explode.",
-    attributes = [
-        CommandInfo.Attribute.LOGOUT
-    ]
+    attributes = [ CommandInfo.Attribute.LOGOUT ]
 )
 class BoomPlace : BaseBoomTroll(), BlockPlaceSubscriber {
     private val persistent = param<Boolean>("Persistent", "Should this continue to be active after the player places a block?", default = false)
