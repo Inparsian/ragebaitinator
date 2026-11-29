@@ -13,30 +13,30 @@ object AnsiUtil {
 
     private val escapes: Map<String, String> = mapOf(
         // Colors
-        Pair("§0", "\u001B[30m"),
-        Pair("§1", "\u001B[34m"),
-        Pair("§2", "\u001B[32m"),
-        Pair("§3", "\u001B[36m"),
-        Pair("§4", "\u001B[31m"),
-        Pair("§5", "\u001B[35m"),
-        Pair("§6", "\u001B[33m"),
-        Pair("§7", "\u001B[37m"),
-        Pair("§8", "\u001B[90m"),
-        Pair("§9", "\u001B[94m"),
-        Pair("§a", "\u001B[92m"),
-        Pair("§b", "\u001B[96m"),
-        Pair("§c", "\u001B[91m"),
-        Pair("§d", "\u001B[95m"),
-        Pair("§e", "\u001B[93m"),
-        Pair("§f", "\u001B[97m"),
+        "§0" to "\u001B[30m",
+        "§1" to "\u001B[34m",
+        "§2" to "\u001B[32m",
+        "§3" to "\u001B[36m",
+        "§4" to "\u001B[31m",
+        "§5" to "\u001B[35m",
+        "§6" to "\u001B[33m",
+        "§7" to "\u001B[37m",
+        "§8" to "\u001B[90m",
+        "§9" to "\u001B[94m",
+        "§a" to "\u001B[92m",
+        "§b" to "\u001B[96m",
+        "§c" to "\u001B[91m",
+        "§d" to "\u001B[95m",
+        "§e" to "\u001B[93m",
+        "§f" to "\u001B[97m",
 
         // Formatting
-        Pair("§k", "\u001B[8m"),
-        Pair("§l", "\u001B[1m"),
-        Pair("§m", "\u001B[9m"),
-        Pair("§n", "\u001B[4m"),
-        Pair("§o", "\u001B[3m"),
-        Pair("§r", "\u001B[0m")
+        "§k" to "\u001B[8m",
+        "§l" to "\u001B[1m",
+        "§m" to "\u001B[9m",
+        "§n" to "\u001B[4m",
+        "§o" to "\u001B[3m",
+        "§r" to "\u001B[0m"
     )
 
     fun translate(string: String): String

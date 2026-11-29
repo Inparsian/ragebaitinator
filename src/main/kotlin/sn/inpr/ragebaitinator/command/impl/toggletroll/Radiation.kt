@@ -77,9 +77,9 @@ class Radiation : BaseToggleTroll() {
 
                     val block = target.world.getBlockAt(vector.toLocation(target.world))
                     if (block.type == Material.GRASS_BLOCK || block.type.name == "GRASS") {
-                        changes.add(Pair(block, Material.DIRT))
+                        changes.add(block to Material.DIRT)
                     } else if (leaves.contains(block.type) || flowers.contains(block.type)) {
-                        changes.add(Pair(block, Material.AIR))
+                        changes.add(block to Material.AIR)
                     }
                 }
                 Blocks.place(rollbackOwner(target), changes)
