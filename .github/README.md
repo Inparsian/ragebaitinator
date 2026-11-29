@@ -30,7 +30,7 @@ A Spigot plugin for 26.1+ that allows you to piss off people in block game
 - This is a re-code of my old private Troll plugin (in Java) from 2022. About 90 of the commands and the inventory GUI handler came from it
 - This is beta software, please report any bugs or other issues you find :)
 - Some AI assistance was used for more tricky portions, but 95% of the plugin was written by hand and AI assisted code has been independently verified
-- I can only guarantee support for server versions 26.1 and above. Support for versions below that (down to 1.16, and maybe 1.12 or 1.18) is a work in progress and is far from finished
+- I can only guarantee support for server versions 26.1 and above. Support for versions below that (down to 1.16, and maybe 1.12 or 1.8) is a work in progress and is far from finished
 
 ## ❓ So... what can it do?
 
