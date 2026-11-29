@@ -11,6 +11,7 @@ import sn.inpr.ragebaitinator.command.def.CommandInfo
 import sn.inpr.ragebaitinator.type.Placeholders
 import sn.inpr.ragebaitinator.type.RbPlayer
 import sn.inpr.ragebaitinator.utility.LocationUtil
+import sn.inpr.ragebaitinator.utility.LocationUtil.randomInHollowCylinder
 import sn.inpr.ragebaitinator.utility.MathUtil
 import kotlin.math.pow
 
@@ -40,17 +41,13 @@ class Tornado : BaseToggleTroll() {
         fun move() {
             // no cross-worldsies
             if (chase.world != location.world) {
-                val yaw = MathUtil.random(0.0, 360.0)
-                location = chase.location.clone().add(MathUtil.rcos(yaw) * 10.0, 2.0, MathUtil.rsin(yaw) * 10.0)
-                return
+                location = chase.location.randomInHollowCylinder(10.0)
+            } else {
+                location.direction = chase.location.toVector().subtract(location.toVector()).normalize()
+                location = location.add(location.direction.multiply(0.4))
+
+                LocationUtil.getHighestBlockBelow(location)?.let { highest -> location.y = highest.y + 1.0 }
             }
-
-            location.direction = chase.location.toVector().subtract(location.toVector()).normalize()
-            location = location.add(location.direction.multiply(0.4))
-
-            val highest = LocationUtil.getHighestBlockBelow(location)
-            if (highest != null)
-                location.y = highest.y + 1.0
         }
 
         fun spawnParticles() {
@@ -98,12 +95,7 @@ class Tornado : BaseToggleTroll() {
 
     override fun init(sender: CommandSender, target: RbPlayer, args: Args): Placeholders {
         val strength = args[strength]
-        val yaw = MathUtil.random(0.0, 360.0)
-        setField(target, "twister", Twister(target, target.location.clone().add(
-            MathUtil.rcos(yaw) * 10,
-            0.0,
-            MathUtil.rsin(yaw) * 10,
-        ), strength))
+        setField(target, "twister", Twister(target, target.location.randomInHollowCylinder(10.0), strength))
 
         setTaskTimer(target, { getField<Twister>(target, "twister")?.tick() }, 0, 1)
 

@@ -38,6 +38,13 @@ object LocationUtil {
         return vectorRelativeYaw(entity, radians, distance).toLocation(entity.world).add(entity.location)
     }
 
+    fun Location.randomInHollowCylinder(radius: Double, yOffset: Double = 0.0): Location {
+        val yaw = MathUtil.random(0.0, 360.0)
+        val x = rcos(yaw) * radius
+        val z = rsin(yaw) * radius
+        return this.clone().add(x, yOffset, z)
+    }
+
     fun chunkify(vector: Vector): Vector {
         return Vector(vector.x.toInt() shr 4, vector.y.toInt(), vector.z.toInt() shr 4)
     }
