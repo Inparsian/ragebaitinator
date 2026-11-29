@@ -16,7 +16,7 @@ import sn.inpr.ragebaitinator.type.RbPlayer
     category = CommandInfo.Category.EXPLOSIVES,
     icon = Material.HOPPER_MINECART,
     description = "Makes the next (or every) item a player picks up explode.",
-    attributes = [ CommandInfo.Attribute.LOGOUT ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ]
 )
 class BoomPickup : BaseBoomTroll(), EntityPickupItemSubscriber {
     private val persistent = param<Boolean>("Persistent", "Should this continue to be active after the player picks up an item?", default = false)

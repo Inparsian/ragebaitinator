@@ -16,7 +16,7 @@ import sn.inpr.ragebaitinator.type.RbPlayer
     category = CommandInfo.Category.MOVEMENT,
     icon = Material.BONE,
     description = "Makes a player more susceptible to fall damage (yes, jumping will cause damage)",
-    attributes = [ CommandInfo.Attribute.LOGOUT, CommandInfo.Attribute.DEATH ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT, CommandInfo.RemoveOn.DEATH ]
 )
 class BadAnkles : BaseToggleTroll(), PlayerMoveSubscriber {
     override fun init(sender: CommandSender, target: RbPlayer, args: Args): Placeholders

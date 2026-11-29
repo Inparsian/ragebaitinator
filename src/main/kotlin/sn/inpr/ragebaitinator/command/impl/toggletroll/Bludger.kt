@@ -20,7 +20,7 @@ import sn.inpr.ragebaitinator.utility.LocationUtil
     category = CommandInfo.Category.HAZARDS,
     icon = Material.FIRE_CHARGE,
     description = "Sends a homing fireball after a player.",
-    attributes = [ CommandInfo.Attribute.LOGOUT, CommandInfo.Attribute.DEATH ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT, CommandInfo.RemoveOn.DEATH ]
 )
 class Bludger : BaseToggleTroll(), ProjectileHitSubscriber {
     private val fromShooter = param<Boolean>("From Shooter", "Should the Bludger come from the shooter?", default = true)

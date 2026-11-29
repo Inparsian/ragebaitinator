@@ -15,7 +15,7 @@ import sn.inpr.ragebaitinator.utility.MathUtil
     category = CommandInfo.Category.HAZARDS,
     icon = Material.DISPENSER,
     description = "Fires projectiles from thin air at a player.",
-    attributes = [ CommandInfo.Attribute.LOGOUT ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ]
 )
 class Bomb : BaseToggleTroll() {
     @Suppress("unused")

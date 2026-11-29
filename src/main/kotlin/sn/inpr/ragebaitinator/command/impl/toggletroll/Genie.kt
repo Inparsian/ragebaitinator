@@ -24,7 +24,7 @@ import sn.inpr.ragebaitinator.utility.Tasks
     category = CommandInfo.Category.CHAT,
     icon = Material.LANTERN,
     description = "Be careful what you wish for :)",
-    attributes = [ CommandInfo.Attribute.LOGOUT ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ]
 )
 class Genie : BaseToggleTroll(), AsyncPlayerChatSubscriber {
     data class GenieMobEntry(val singular: String, val plural: String, val type: EntityType)

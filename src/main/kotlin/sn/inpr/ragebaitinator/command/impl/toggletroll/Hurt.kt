@@ -14,7 +14,7 @@ import sn.inpr.ragebaitinator.utility.PlayerUtil
     category = CommandInfo.Category.HAZARDS,
     icon = Material.STONE_SWORD,
     description = "Repeatedly hurts a player (2 damage = 1 heart).",
-    attributes = [ CommandInfo.Attribute.LOGOUT, CommandInfo.Attribute.DEATH ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT, CommandInfo.RemoveOn.DEATH ]
 )
 class Hurt : BaseToggleTroll() {
     private val damage = param<Double>("Damage", "The amount of damage to deal to the player in half-hearts.", default = 2.0, range = 0.0..PlayerUtil.MAX_POSSIBLE_DAMAGE, step = 1L)

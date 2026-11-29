@@ -29,7 +29,7 @@ import java.util.*
     category = CommandInfo.Category.WORLD,
     icon = Material.LIGHTNING_ROD,
     description = "The perfect weather for sulking.",
-    attributes = [ CommandInfo.Attribute.LOGOUT, CommandInfo.Attribute.DEATH ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT, CommandInfo.RemoveOn.DEATH ]
 )
 class Storm : BaseToggleTroll(), PacketEventSendSubscriber {
     private val interval = param<Double>("Interval", "About how many seconds are between lightning flashes (min 1, max 60). Set to 0 for no lightning.", default = 8.0)

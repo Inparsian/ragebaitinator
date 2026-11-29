@@ -19,7 +19,7 @@ import sn.inpr.ragebaitinator.type.refreshFor
     category = CommandInfo.Category.ILLUSIONS,
     icon = Material.ARMOR_STAND,
     description = "WHY does everyone look like me?",
-    attributes = [ CommandInfo.Attribute.LOGOUT ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ]
 )
 class Doppelgangers : BaseToggleTroll(), PacketEventSendSubscriber {
     override fun init(sender: CommandSender, target: RbPlayer, args: Args): Placeholders {

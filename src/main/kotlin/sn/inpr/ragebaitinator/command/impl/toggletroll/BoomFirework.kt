@@ -16,7 +16,7 @@ import sn.inpr.ragebaitinator.utility.PlayerUtil.isFireworkBoost
     category = CommandInfo.Category.EXPLOSIVES,
     icon = Material.FIREWORK_ROCKET,
     description = "Makes a player explode next (or every) time they try to firework boost while gliding.",
-    attributes = [ CommandInfo.Attribute.LOGOUT ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ]
 )
 class BoomFirework : BaseBoomTroll(), PlayerInteractSubscriber {
     private val persistent = param<Boolean>("Persistent", "Should this continue to be active after the player tries to firework boost while gliding?", default = false)

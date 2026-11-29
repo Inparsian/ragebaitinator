@@ -15,7 +15,7 @@ import sn.inpr.ragebaitinator.type.RbPlayer
     category = CommandInfo.Category.EXPLOSIVES,
     icon = Material.TNT,
     description = "Makes the next (or every) item a player drops explode.",
-    attributes = [ CommandInfo.Attribute.LOGOUT ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ]
 )
 class BoomDrop : BaseBoomTroll(), PlayerDropItemSubscriber {
     private val persistent = param<Boolean>("Persistent", "Should this continue to be active after the player drops an item?", default = false)

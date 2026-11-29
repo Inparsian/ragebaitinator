@@ -19,7 +19,7 @@ import sn.inpr.ragebaitinator.type.RbPlayer
     category = CommandInfo.Category.COMBAT,
     icon = Material.TRIDENT,
     description = "Stop shooting yourself!",
-    attributes = [ CommandInfo.Attribute.LOGOUT ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ]
 )
 class Loyalty : BaseToggleTroll(), EntityShootBowSubscriber, ProjectileLaunchSubscriber {
     override fun init(sender: CommandSender, target: RbPlayer, args: Args): Placeholders {

@@ -14,7 +14,7 @@ import sn.inpr.ragebaitinator.type.RbPlayer
     category = CommandInfo.Category.MOVEMENT,
     icon = Material.COMPARATOR,
     description = "Up is down, down is up... Makes sense...",
-    attributes = [ CommandInfo.Attribute.LOGOUT ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ]
 )
 class Invert : BaseToggleTroll() {
     override fun init(sender: CommandSender, target: RbPlayer, args: Args): Placeholders {

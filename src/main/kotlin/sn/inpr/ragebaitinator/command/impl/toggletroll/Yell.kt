@@ -16,7 +16,7 @@ import sn.inpr.ragebaitinator.type.RbPlayer
     // i swear to god this was in minecraft's community standards verbatim at one point
     // this could not be more perfect
     description = "Also, all-caps is often read as YELLING! And yelling at someone is usually not very nice.",
-    attributes = [ CommandInfo.Attribute.LOGOUT ],
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ],
     incompatible = [ "stutter", "pirate", "haxorman", "uwu", "oink", "garble", "mock", "leet", "clap", "backwards", "censor" ]
 )
 class Yell : BaseChatTroll() {

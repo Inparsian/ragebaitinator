@@ -17,7 +17,7 @@ import sn.inpr.ragebaitinator.utility.LocationUtil
     category = CommandInfo.Category.SURVIVAL,
     icon = Material.DAYLIGHT_DETECTOR,
     description = "Makes a player burn under direct sunlight.",
-    attributes = [ CommandInfo.Attribute.LOGOUT ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ]
 )
 class Vampire : BaseToggleTroll(), PlayerMoveSubscriber {
     fun vampireTick(player: RbPlayer) {

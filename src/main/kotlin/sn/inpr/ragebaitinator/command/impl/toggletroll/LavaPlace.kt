@@ -15,7 +15,7 @@ import sn.inpr.ragebaitinator.type.RbPlayer
     category = CommandInfo.Category.WORLD,
     icon = Material.NETHERRACK,
     description = "Building is a hot job. Makes the next (or every) block a player places turn into lava.",
-    attributes = [ CommandInfo.Attribute.LOGOUT ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ]
 )
 class LavaPlace : BaseLavaTroll(), BlockPlaceSubscriber {
     private val persistent = param<Boolean>("Persistent", "Should this continue to be active after the player places a block?", default = false)

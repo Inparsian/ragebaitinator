@@ -15,7 +15,7 @@ import sn.inpr.ragebaitinator.utility.TextTransform
     category = CommandInfo.Category.CHAT,
     icon = Material.PINK_DYE,
     description = "OwO what's this? Makes a player talk in UwUspeak.",
-    attributes = [ CommandInfo.Attribute.LOGOUT ],
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ],
     incompatible = [ "stutter", "pirate", "haxorman", "oink", "garble", "mock", "leet", "clap", "backwards", "yell", "censor" ]
 )
 class Uwu : BaseChatTroll() {

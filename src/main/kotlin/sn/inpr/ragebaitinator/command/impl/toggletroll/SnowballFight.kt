@@ -17,7 +17,7 @@ import sn.inpr.ragebaitinator.type.RbPlayer
     category = CommandInfo.Category.COMBAT,
     icon = Material.SNOWBALL,
     description = "Replaces every arrow shot by the player with snowballs.",
-    attributes = [ CommandInfo.Attribute.LOGOUT ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ]
 )
 class SnowballFight : BaseToggleTroll(), EntityShootBowSubscriber {
     override fun init(sender: CommandSender, target: RbPlayer, args: Args): Placeholders

@@ -13,7 +13,7 @@ import sn.inpr.ragebaitinator.type.RbPlayer
     category = CommandInfo.Category.ILLUSIONS,
     icon = Material.VILLAGER_SPAWN_EGG,
     description = "Hrmm. Annoys a player with villager sounds.",
-    attributes = [ CommandInfo.Attribute.LOGOUT ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ]
 )
 class Annoy : BaseToggleTroll() {
     companion object {

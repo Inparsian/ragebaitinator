@@ -10,7 +10,8 @@ annotation class CommandInfo(
     val description: String = "No description",
     val category: Category = Category.MISC,
     val icon: Material = Material.BOOK,
-    val attributes: Array<Attribute> = [],
+    /** A quick way to remove this troll whenever a condition is met. */
+    val removeOn: Array<RemoveOn> = [],
     /** Trolls that are incompatible with this command. They will be automatically removed when this is added. */
     val incompatible: Array<String> = []
 ) {
@@ -33,8 +34,9 @@ annotation class CommandInfo(
         val localDescription: String get() = language.stringOr("categories.$key.description", blurb)
     }
 
-    enum class Attribute {
+    /** Conditions for troll removal */
+    enum class RemoveOn {
         LOGOUT,
-        DEATH;
+        DEATH
     }
 }

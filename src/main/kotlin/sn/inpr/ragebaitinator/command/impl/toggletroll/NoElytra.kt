@@ -15,7 +15,7 @@ import sn.inpr.ragebaitinator.type.RbPlayer
     category = CommandInfo.Category.MOVEMENT,
     icon = Material.COBWEB,
     description = "Makes a player unable to glide with an elytra.",
-    attributes = [ CommandInfo.Attribute.LOGOUT ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ]
 )
 class NoElytra : BaseToggleTroll(), EntityToggleGlideSubscriber {
     override fun init(sender: CommandSender, target: RbPlayer, args: Args): Placeholders {

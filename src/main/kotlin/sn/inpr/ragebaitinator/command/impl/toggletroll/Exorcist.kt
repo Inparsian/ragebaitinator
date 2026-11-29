@@ -23,7 +23,7 @@ import sn.inpr.ragebaitinator.utility.MathUtil
     category = CommandInfo.Category.HAZARDS,
     icon = Material.BELL,
     description = "Causes entities around a player to spaz out.",
-    attributes = [ CommandInfo.Attribute.LOGOUT ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ]
 )
 class Exorcist : BaseToggleTroll() {
     private val local = param<Boolean>("Local", "Whether this should only be visible to the player.", default = true)

@@ -17,7 +17,7 @@ import sn.inpr.ragebaitinator.utility.Tasks
     category = CommandInfo.Category.HAZARDS,
     icon = Material.DRAGON_HEAD,
     description = "Hail Hydra!",
-    attributes = [ CommandInfo.Attribute.LOGOUT ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ]
 )
 class Hydra : BaseToggleTroll(), EntityDeathSubscriber {
     override fun init(sender: CommandSender, target: RbPlayer, args: Args): Placeholders

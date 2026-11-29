@@ -23,7 +23,7 @@ import sn.inpr.ragebaitinator.utility.Tasks
     category = CommandInfo.Category.INVENTORY,
     icon = Material.SLIME_BALL,
     description = "Greasy hands. The item a player is holding sometimes flies out of their hand when they swing, mine or attack.",
-    attributes = [ CommandInfo.Attribute.LOGOUT ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ]
 )
 class Butterfingers : BaseToggleTroll(), PlayerInteractSubscriber, BlockBreakSubscriber, EntityDamageByEntitySubscriber {
     private val chance = param<Double>("Chance", "The chance that an action makes them drop their item (min 0, max 1).", default = 0.1, range = 0.0..1.0)

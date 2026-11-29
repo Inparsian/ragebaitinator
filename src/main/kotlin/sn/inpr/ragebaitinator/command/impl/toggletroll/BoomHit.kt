@@ -18,7 +18,7 @@ import sn.inpr.ragebaitinator.type.shooterRb
     category = CommandInfo.Category.EXPLOSIVES,
     icon = Material.DIAMOND_SWORD,
     description = "Makes the next (or every) entity a player hits explode.",
-    attributes = [ CommandInfo.Attribute.LOGOUT ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ]
 )
 class BoomHit : BaseBoomTroll(), EntityDamageByEntitySubscriber {
     private val persistent = param<Boolean>("Persistent", "Should this continue to be active after the player hits something?", default = false)

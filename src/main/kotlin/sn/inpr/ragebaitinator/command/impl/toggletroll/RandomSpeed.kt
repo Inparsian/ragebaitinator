@@ -15,7 +15,7 @@ import sn.inpr.ragebaitinator.utility.MathUtil
     category = CommandInfo.Category.MOVEMENT,
     icon = Material.SUGAR,
     description = "Gotta go fast. Or slow. I don't know.",
-    attributes = [ CommandInfo.Attribute.LOGOUT ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ]
 )
 class RandomSpeed : BaseToggleTroll() {
     private companion object {

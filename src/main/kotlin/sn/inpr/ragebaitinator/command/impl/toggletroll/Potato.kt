@@ -34,7 +34,7 @@ import kotlin.math.absoluteValue
     category = CommandInfo.Category.ILLUSIONS,
     icon = Material.POTATO,
     description = "Oh hi, how are you holding up? Because I'M A POTATO.",
-    attributes = [ CommandInfo.Attribute.DEATH, CommandInfo.Attribute.LOGOUT ]
+    removeOn = [ CommandInfo.RemoveOn.DEATH, CommandInfo.RemoveOn.LOGOUT ]
 )
 class Potato : BaseToggleTroll(),
     PlayerTeleportMonitorSubscriber,

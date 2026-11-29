@@ -63,9 +63,9 @@ fun interface InventoryOpenSubscriber { fun onInventoryOpen(event: InventoryOpen
 fun interface InventoryCloseSubscriber { fun onInventoryClose(event: InventoryCloseEvent) }
 
 object BukkitEventListener : Listener {
-    fun removeToggleTrollsWithAttribute(player: Player, attribute: CommandInfo.Attribute, reason: RemoveReason) {
+    fun removeToggleTrollsWithAttribute(player: Player, attribute: CommandInfo.RemoveOn, reason: RemoveReason) {
         CommandManager.toggleTrolls
-            .filter { it.info.attributes.contains(attribute) }
+            .filter { it.info.removeOn.contains(attribute) }
             .forEach { it.removePlayer(player, reason) }
     }
 
@@ -121,8 +121,8 @@ object BukkitEventListener : Listener {
 
         // remove corresponding attributes
         when (event) {
-            is PlayerQuitEvent -> removeToggleTrollsWithAttribute(event.player, CommandInfo.Attribute.LOGOUT, RemoveReason.LOGOUT)
-            is EntityDeathEvent -> removeToggleTrollsWithAttribute(event.entity as? Player ?: return, CommandInfo.Attribute.DEATH, RemoveReason.DEATH)
+            is PlayerQuitEvent -> removeToggleTrollsWithAttribute(event.player, CommandInfo.RemoveOn.LOGOUT, RemoveReason.LOGOUT)
+            is EntityDeathEvent -> removeToggleTrollsWithAttribute(event.entity as? Player ?: return, CommandInfo.RemoveOn.DEATH, RemoveReason.DEATH)
         }
     }
 

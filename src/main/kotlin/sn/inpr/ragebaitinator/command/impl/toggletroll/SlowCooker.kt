@@ -23,7 +23,7 @@ import java.util.concurrent.ConcurrentHashMap
     category = CommandInfo.Category.WORLD,
     icon = Material.FURNACE,
     description = "A watched pot never boils. Makes the furnaces a player uses take forever to cook.",
-    attributes = [ CommandInfo.Attribute.LOGOUT ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ]
 )
 class SlowCooker : BaseToggleTroll(), InventoryClickSubscriber, FurnaceStartSmeltSubscriber {
     private companion object {

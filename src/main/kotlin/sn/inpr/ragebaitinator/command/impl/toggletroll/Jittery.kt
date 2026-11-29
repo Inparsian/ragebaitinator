@@ -18,7 +18,7 @@ import sn.inpr.ragebaitinator.utility.MathUtil
     category = CommandInfo.Category.MOVEMENT,
     icon = Material.COCOA_BEANS,
     description = "Sneaking is hard after four coffees.",
-    attributes = [ CommandInfo.Attribute.LOGOUT ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ]
 )
 class Jittery : BaseToggleTroll(), PlayerToggleSneakSubscriber {
     private val power = param<Double>("Power", "The power of the lurch.", default = 0.6, range = 0.0..5.0)

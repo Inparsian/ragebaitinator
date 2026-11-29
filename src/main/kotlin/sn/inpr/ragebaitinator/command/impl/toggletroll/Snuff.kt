@@ -21,7 +21,7 @@ import sn.inpr.ragebaitinator.utility.Tasks
     category = CommandInfo.Category.WORLD,
     icon = Material.TORCH,
     description = "Torches have to go out eventually!",
-    attributes = [ CommandInfo.Attribute.LOGOUT ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ]
 )
 class Snuff : BaseToggleTroll(), BlockPlaceSubscriber {
     private val seconds = param<Int>("Seconds", "The longest a light lasts. It goes out after somewhere between one second and this (min 2, max 300).", default = 8, range = 2..300)

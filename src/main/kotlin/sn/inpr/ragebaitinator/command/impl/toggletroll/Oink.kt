@@ -15,7 +15,7 @@ import sn.inpr.ragebaitinator.utility.TextTransform
     category = CommandInfo.Category.CHAT,
     icon = Material.PORKCHOP,
     description = "Ig-pay Atin-lay",
-    attributes = [ CommandInfo.Attribute.LOGOUT ],
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ],
     incompatible = [ "stutter", "pirate", "haxorman", "uwu", "garble", "mock", "leet", "clap", "backwards", "yell", "censor" ]
 )
 class Oink : BaseChatTroll() {

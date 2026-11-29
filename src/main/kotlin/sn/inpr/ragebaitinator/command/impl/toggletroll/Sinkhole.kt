@@ -22,7 +22,7 @@ import kotlin.math.absoluteValue
     category = CommandInfo.Category.WORLD,
     icon = Material.SUSPICIOUS_SAND,
     description = "Conjures a sinkhole beneath a player.",
-    attributes = [ CommandInfo.Attribute.LOGOUT, CommandInfo.Attribute.DEATH ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT, CommandInfo.RemoveOn.DEATH ]
 )
 class Sinkhole : BaseToggleTroll(), EntityDamageSubscriber {
     // unique per sinkhole, so a delayed release can't touch the blocks of a later sinkhole on the same player

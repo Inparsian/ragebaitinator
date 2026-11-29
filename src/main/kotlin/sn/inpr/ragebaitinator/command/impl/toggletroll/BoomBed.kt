@@ -16,7 +16,7 @@ import sn.inpr.ragebaitinator.type.RbPlayer
     category = CommandInfo.Category.EXPLOSIVES,
     icon = Material.RED_BED,
     description = "Makes the next (or every) bed a player sleeps in explode.",
-    attributes = [ CommandInfo.Attribute.LOGOUT ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ]
 )
 class BoomBed : BaseBoomTroll(), PlayerBedEnterSubscriber {
     private val persistent = param<Boolean>("Persistent", "Should this continue to be active after the player sleeps in a bed?", default = false)

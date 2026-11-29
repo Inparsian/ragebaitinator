@@ -19,7 +19,7 @@ import sn.inpr.ragebaitinator.utility.Tasks
     category = CommandInfo.Category.MOVEMENT,
     icon = Material.FEATHER,
     description = "Ascends a player to the heavens.",
-    attributes = [ CommandInfo.Attribute.LOGOUT ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ]
 )
 class Levitate : BaseToggleTroll(), PacketEventSendSubscriber {
     private val velocity = param<Double>("Velocity", "How fast the player should ascend.", default = 0.15, range = 0.01..5.0)

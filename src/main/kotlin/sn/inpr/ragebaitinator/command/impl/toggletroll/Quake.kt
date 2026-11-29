@@ -18,7 +18,7 @@ import sn.inpr.ragebaitinator.utility.Tasks
     category = CommandInfo.Category.ILLUSIONS,
     icon = Material.SPYGLASS,
     description = "Constantly changes the player's FOV.",
-    attributes = [ CommandInfo.Attribute.LOGOUT ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ]
 )
 class Quake : BaseToggleTroll() {
     fun abilities(target: RbPlayer, fovModifier: Float) = WrapperPlayServerPlayerAbilities(

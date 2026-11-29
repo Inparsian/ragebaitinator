@@ -23,7 +23,7 @@ import sn.inpr.ragebaitinator.utility.PlayerUtil.inVoid
     category = CommandInfo.Category.MOVEMENT,
     icon = Material.END_PORTAL_FRAME,
     description = "Banishes a player into the void.",
-    attributes = [ CommandInfo.Attribute.DEATH, CommandInfo.Attribute.LOGOUT ],
+    removeOn = [ CommandInfo.RemoveOn.DEATH, CommandInfo.RemoveOn.LOGOUT ],
     incompatible = [ "cage" ]
 )
 class Void : BaseToggleTroll(), EntityDamageSubscriber, PlayerMoveSubscriber {

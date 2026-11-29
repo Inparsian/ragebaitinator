@@ -15,7 +15,7 @@ import sn.inpr.ragebaitinator.type.RbPlayer
     category = CommandInfo.Category.INVENTORY,
     icon = Material.HOPPER,
     description = "Makes a player unable to pick up items.",
-    attributes = [ CommandInfo.Attribute.LOGOUT ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ]
 )
 class NoPickup : BaseToggleTroll(), EntityPickupItemSubscriber {
     override fun init(sender: CommandSender, target: RbPlayer, args: Args): Placeholders

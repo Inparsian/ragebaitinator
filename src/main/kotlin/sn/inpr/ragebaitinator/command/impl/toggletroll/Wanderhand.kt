@@ -17,7 +17,7 @@ import sn.inpr.ragebaitinator.utility.Tasks
     category = CommandInfo.Category.INVENTORY,
     icon = Material.LEAD,
     description = "The hand has a mind of its own. Changing the selected hotbar slot sometimes skips a slot, or jumps to a random one.",
-    attributes = [ CommandInfo.Attribute.LOGOUT ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ]
 )
 class Wanderhand : BaseToggleTroll(), PlayerItemHeldSubscriber {
     private val chance = param<Double>("Chance", "The chance that a slot change goes wrong (min 0, max 1).", default = 0.25, range = 0.0..1.0)

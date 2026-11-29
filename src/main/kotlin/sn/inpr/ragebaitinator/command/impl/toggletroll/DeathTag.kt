@@ -17,7 +17,7 @@ import sn.inpr.ragebaitinator.utility.Tasks
     category = CommandInfo.Category.CHAT,
     icon = Material.BOOK,
     description = "The next player mentioned dies, then the death tag passes to the mentioned player.",
-    attributes = [ CommandInfo.Attribute.LOGOUT ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ]
 )
 class DeathTag : BaseToggleTroll(), AsyncPlayerChatSubscriber {
     override fun init(sender: CommandSender, target: RbPlayer, args: Args): Placeholders

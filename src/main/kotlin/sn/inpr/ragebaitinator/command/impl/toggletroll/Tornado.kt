@@ -19,7 +19,7 @@ import kotlin.math.pow
     category = CommandInfo.Category.HAZARDS,
     icon = Material.WIND_CHARGE,
     description = "Sends a tornado after a player.",
-    attributes = [ CommandInfo.Attribute.LOGOUT ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ]
 )
 class Tornado : BaseToggleTroll() {
     private val strength = param<Int>("Strength", "The strength of the tornado (min 1, max 10)", default = 3, range = 1..10)

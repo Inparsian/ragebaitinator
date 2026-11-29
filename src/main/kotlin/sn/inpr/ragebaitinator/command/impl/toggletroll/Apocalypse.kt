@@ -22,7 +22,7 @@ import kotlin.math.sin
     category = CommandInfo.Category.HAZARDS,
     icon = Material.WITHER_SKELETON_SKULL,
     description = "The dead walk. Monsters spawn around a player much faster than usual.",
-    attributes = [ CommandInfo.Attribute.LOGOUT, CommandInfo.Attribute.DEATH ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT, CommandInfo.RemoveOn.DEATH ]
 )
 class Apocalypse : BaseToggleTroll() {
     private val rate = param<Double>("Rate", "How many monsters spawn around them every second (min 0.1, max 20).", default = 1.0, range = 0.1..20.0)

@@ -23,7 +23,7 @@ import sn.inpr.ragebaitinator.utility.Tasks
     category = CommandInfo.Category.WORLD,
     icon = Material.IRON_BARS,
     description = "Puts a player in a cage.",
-    attributes = [ CommandInfo.Attribute.LOGOUT ],
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ],
     incompatible = [ "void" ]
 )
 class Cage : BaseToggleTroll(), PlayerMoveSubscriber, PlayerRespawnSubscriber, BlockBreakSubscriber {

@@ -20,7 +20,7 @@ import sn.inpr.ragebaitinator.type.asRb
     category = CommandInfo.Category.INVENTORY,
     icon = Material.EMERALD,
     description = "Villagers know a sucker when they see one.",
-    attributes = [ CommandInfo.Attribute.LOGOUT ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ]
 )
 class Scalper : BaseToggleTroll(), InventoryOpenSubscriber, InventoryCloseSubscriber {
     private val markup = param<Int>("Markup", "How many items every price goes up by. A price can't be more than a full stack (min 1, max 64).", default = 64, range = 1..64)

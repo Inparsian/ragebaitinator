@@ -21,7 +21,7 @@ import sn.inpr.ragebaitinator.utility.Tasks
     category = CommandInfo.Category.HAZARDS,
     icon = Material.INK_SAC,
     description = "Rains squids upon a player.",
-    attributes = [ CommandInfo.Attribute.LOGOUT ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ]
 )
 class SquidRain : BaseToggleTroll(), EntityDamageSubscriber {
     val markKey = Main.namespacedKey("ragebaitinatorSquidRain")

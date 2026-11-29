@@ -15,7 +15,7 @@ import sn.inpr.ragebaitinator.utility.TextTransform
     category = CommandInfo.Category.CHAT,
     icon = Material.STRING,
     description = "W-w-what did you s-s-say?",
-    attributes = [ CommandInfo.Attribute.LOGOUT ],
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ],
     incompatible = [ "haxorman", "uwu", "oink", "garble", "mock", "leet", "clap", "backwards", "yell", "censor", "pirate" ]
 )
 class Stutter : BaseChatTroll() {

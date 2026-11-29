@@ -21,7 +21,7 @@ import sn.inpr.ragebaitinator.utility.Tasks
     category = CommandInfo.Category.SURVIVAL,
     icon = Material.HEART_OF_THE_SEA,
     description = "Links the souls of two players. If one dies, so does the other.",
-    attributes = [ CommandInfo.Attribute.LOGOUT ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ]
 )
 class SoulLink : BaseToggleTroll(), PlayerDeathSubscriber, EntityDamageSubscriber, EntityRegainHealthSubscriber {
     companion object {

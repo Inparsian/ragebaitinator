@@ -25,7 +25,7 @@ import sn.inpr.ragebaitinator.utility.MathUtil
     category = CommandInfo.Category.INVENTORY,
     icon = Material.POTION,
     description = "Mystery flavor. Potions a player drinks or is hit with give them a random effect instead.",
-    attributes = [ CommandInfo.Attribute.LOGOUT ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ]
 )
 class RandomPotion : BaseToggleTroll(), PlayerItemConsumeSubscriber, PotionSplashSubscriber, AreaEffectCloudApplySubscriber {
     private companion object {

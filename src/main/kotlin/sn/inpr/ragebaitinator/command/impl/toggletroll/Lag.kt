@@ -37,7 +37,7 @@ import java.util.concurrent.TimeUnit
     category = CommandInfo.Category.MOVEMENT,
     icon = Material.REPEATER,
     description = "Makes a player \"lag\".",
-    attributes = [ CommandInfo.Attribute.LOGOUT ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ]
 )
 class Lag : BaseToggleTroll() {
     private val rtt = param<Long>("RTT", "The round-trip time (RTT) in milliseconds (min 2, max 10000)", default = 300L, range = 2L..10000L)

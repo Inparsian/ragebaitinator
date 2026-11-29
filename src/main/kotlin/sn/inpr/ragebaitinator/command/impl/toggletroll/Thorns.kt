@@ -20,7 +20,7 @@ import sn.inpr.ragebaitinator.type.RbPlayer
     category = CommandInfo.Category.COMBAT,
     icon = Material.CACTUS,
     description = "Makes any damage a player deals return to them.",
-    attributes = [ CommandInfo.Attribute.LOGOUT ],
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ],
     incompatible = [ "harmless" ]
 )
 class Thorns : BaseToggleTroll(), EntityDamageByEntitySubscriber {

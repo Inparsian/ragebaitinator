@@ -15,7 +15,7 @@ import sn.inpr.ragebaitinator.type.RbPlayer
     category = CommandInfo.Category.WORLD,
     icon = Material.LAVA_BUCKET,
     description = "Why is my water... lava?",
-    attributes = [ CommandInfo.Attribute.LOGOUT ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ]
 )
 class BucketSwap : BaseToggleTroll(), PlayerBucketEmptySubscriber {
     override fun init(sender: CommandSender, target: RbPlayer, args: Args): Placeholders =

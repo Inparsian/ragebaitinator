@@ -16,7 +16,7 @@ import sn.inpr.ragebaitinator.type.RbPlayer
     category = CommandInfo.Category.MOVEMENT,
     icon = Material.LEATHER_BOOTS,
     description = "Makes a player fall indefinitely.",
-    attributes = [ CommandInfo.Attribute.LOGOUT, CommandInfo.Attribute.DEATH ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT, CommandInfo.RemoveOn.DEATH ]
 )
 class Fall : BaseToggleTroll(), EntityDamageSubscriber {
     fun getHighestLocation(location: Location): Location? {

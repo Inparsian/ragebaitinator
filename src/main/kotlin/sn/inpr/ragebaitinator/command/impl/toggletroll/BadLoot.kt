@@ -18,7 +18,7 @@ import sn.inpr.ragebaitinator.utility.MathUtil
     category = CommandInfo.Category.INVENTORY,
     icon = Material.FISHING_ROD,
     description = "Makes a player catch silverfish instead of fish.",
-    attributes = [ CommandInfo.Attribute.LOGOUT ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ]
 )
 class BadLoot : BaseToggleTroll(), PlayerFishSubscriber {
     override fun init(sender: CommandSender, target: RbPlayer, args: Args): Placeholders

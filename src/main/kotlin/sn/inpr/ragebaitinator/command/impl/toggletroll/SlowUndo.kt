@@ -26,7 +26,7 @@ import java.util.*
     category = CommandInfo.Category.WORLD,
     icon = Material.CLOCK,
     description = "Gradually undoes the block changes a player makes.",
-    attributes = [ CommandInfo.Attribute.LOGOUT ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ]
 )
 class SlowUndo : BaseToggleTroll(), BlockBreakSubscriber, BlockPlaceSubscriber {
     private val interval = param<Int>("Interval", "The amount of ticks between each undone block change.", default = 40, range = 1..1200)

@@ -11,7 +11,7 @@ import sn.inpr.ragebaitinator.type.RbPlayer
     category = CommandInfo.Category.SURVIVAL,
     icon = Material.ROTTEN_FLESH,
     description = "Starves a player. Yeah.",
-    attributes = [ CommandInfo.Attribute.LOGOUT ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ]
 )
 class Starve : BaseToggleTroll() {
     private val ticks = param<Long>("Ticks", "The amount of ticks per second to decrease the food level by 1. Set to 0 to set hunger to 0 instantly.", default = 0L, range = 0L..60L)

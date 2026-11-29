@@ -18,7 +18,7 @@ import sn.inpr.ragebaitinator.utility.TextTransform
     category = CommandInfo.Category.CHAT,
     icon = Material.NAME_TAG,
     description = "Fat-fingers a player's commands. Was that /hmoe or /home?",
-    attributes = [ CommandInfo.Attribute.LOGOUT ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ]
 )
 class Typo : BaseToggleTroll(), PlayerCommandPreprocessSubscriber {
     private val chance = param<Double>("Chance", "The chance (0 to 1) of any given command getting a typo.", default = 0.4, range = 0.0..1.0)

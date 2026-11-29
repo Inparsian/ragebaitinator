@@ -32,7 +32,7 @@ import java.util.concurrent.ConcurrentHashMap
     category = CommandInfo.Category.ILLUSIONS,
     icon = Material.CARVED_PUMPKIN,
     description = "Can't see a thing. Puts a (client-side) pumpkin on a player's head.",
-    attributes = [ CommandInfo.Attribute.LOGOUT, CommandInfo.Attribute.DEATH ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT, CommandInfo.RemoveOn.DEATH ]
 )
 class Pumpkinhead : BaseToggleTroll(), PacketEventSendSubscriber, InventoryClickSubscriber {
     private companion object {

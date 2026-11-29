@@ -47,10 +47,8 @@ class PAPIExpansion : PlaceholderExpansion() {
             "totaloncecount" -> CommandManager.onceTrolls.size.toString()
             else -> {
                 if (player?.player == null) return null
-                val toggleTroll = CommandManager.toggleTrolls.find { it.info.name == params }
-                if (toggleTroll != null)
-                    if (toggleTroll.hasPlayer(player.player ?: return "err")) "true" else "false"
-                else null
+                val toggleTroll = CommandManager.toggleTrolls.find { it.info.name == params } ?: return null
+                if (toggleTroll.hasPlayer(player.player ?: return "err")) "true" else "false"
             }
         }
     }

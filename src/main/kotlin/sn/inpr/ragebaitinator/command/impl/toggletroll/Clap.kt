@@ -15,7 +15,7 @@ import sn.inpr.ragebaitinator.utility.TextTransform
     category = CommandInfo.Category.CHAT,
     icon = Material.HONEYCOMB,
     description = "Adds *clap* claps *clap* between *clap* words *clap* for *clap* emphasis",
-    attributes = [ CommandInfo.Attribute.LOGOUT ],
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ],
     incompatible = [ "stutter", "pirate", "haxorman", "uwu", "oink", "garble", "mock", "leet", "backwards", "yell", "censor" ]
 )
 class Clap : BaseChatTroll() {

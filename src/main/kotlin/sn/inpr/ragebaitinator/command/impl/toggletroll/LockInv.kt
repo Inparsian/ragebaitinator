@@ -19,7 +19,7 @@ import sn.inpr.ragebaitinator.type.RbPlayer
     category = CommandInfo.Category.INVENTORY,
     icon = Material.SHULKER_BOX,
     description = "Look, but don't touch. Prevents a player from moving anything around in their inventory.",
-    attributes = [ CommandInfo.Attribute.LOGOUT ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ]
 )
 class LockInv : BaseToggleTroll(), InventoryClickSubscriber, InventoryDragSubscriber {
     override fun init(sender: CommandSender, target: RbPlayer, args: Args): Placeholders

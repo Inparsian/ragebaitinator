@@ -15,7 +15,7 @@ import sn.inpr.ragebaitinator.type.RbPlayer
     category = CommandInfo.Category.EXPLOSIVES,
     icon = Material.IRON_PICKAXE,
     description = "Makes the next (or every) block a player breaks explode.",
-    attributes = [ CommandInfo.Attribute.LOGOUT ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ]
 )
 class BoomBreak : BaseBoomTroll(), BlockBreakSubscriber {
     private val persistent = param<Boolean>("Persistent", "Should this continue to be active after the player breaks a block?", default = false)

@@ -23,7 +23,7 @@ import sn.inpr.ragebaitinator.utility.MathUtil
     category = CommandInfo.Category.ILLUSIONS,
     icon = Material.ENDERMITE_SPAWN_EGG,
     description = "MY HAND IS INFECTED BY SOME ALIEN PARASITE",
-    attributes = [ CommandInfo.Attribute.LOGOUT ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ]
 )
 class AlienHand : BaseToggleTroll() {
     private val frequency = param<Int>("Frequency", "How frequently to swing the player's hand, in ticks.", default = 140, range = 5..360)

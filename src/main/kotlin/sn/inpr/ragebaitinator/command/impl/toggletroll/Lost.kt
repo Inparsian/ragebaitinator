@@ -18,7 +18,7 @@ import sn.inpr.ragebaitinator.utility.Tasks
     category = CommandInfo.Category.ILLUSIONS,
     icon = Material.COMPASS,
     description = "Makes a player's compass spaz out.",
-    attributes = [ CommandInfo.Attribute.LOGOUT ]
+    removeOn = [ CommandInfo.RemoveOn.LOGOUT ]
 )
 class Lost : BaseToggleTroll() {
     override fun init(sender: CommandSender, target: RbPlayer, args: Args): Placeholders {
