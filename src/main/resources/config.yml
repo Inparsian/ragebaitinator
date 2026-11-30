@@ -8,3 +8,6 @@ commands:
     mobPluralGroupSize: 3
     # How many mobs will spawn if a player types their singularized name in chat. This is hard capped at 100
     mobSingleGroupSize: 1
+  exorcist:
+    # Whether to swing entity's arms
+    swingArms: true

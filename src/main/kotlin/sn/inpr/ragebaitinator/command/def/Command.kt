@@ -136,6 +136,7 @@ abstract class BaseCommand {
 
     // config stuff
     fun configIntOr(key: String, default: Int) = configuration.intOr("commands.${info.name.lowercase()}.$key", default)
+    fun configBooleanOr(key: String, default: Boolean) = configuration.booleanOr("commands.${info.name.lowercase()}.$key", default)
 
     fun placeholdersOr(key: String, default: String) = Placeholders(languageOr(key, default))
     fun placeholdersOr(key: String, default: String, player: RbPlayer) = placeholdersOr(key, default).put("player", player.name)

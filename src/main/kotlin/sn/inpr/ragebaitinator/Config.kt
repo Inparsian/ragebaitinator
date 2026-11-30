@@ -47,6 +47,7 @@ open class Config(fileName: String?) : YamlConfiguration() {
     }
     fun stringOr(key: String, default: List<String>): String = stringOr(key, default.joinToString("\n"))
     fun intOr(key: String, default: Int): Int = getInt(key, default)
+    fun booleanOr(key: String, default: Boolean) = getBoolean(key, default)
 }
 
 class LanguageConfig(fileName: String?) : Config(fileName) {

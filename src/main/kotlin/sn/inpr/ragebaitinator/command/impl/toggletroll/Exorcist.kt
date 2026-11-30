@@ -1,10 +1,11 @@
 package sn.inpr.ragebaitinator.command.impl.toggletroll
 
-import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerEntityAnimation
+import com.github.retrooper.packetevents.PacketEvents
+import com.github.retrooper.packetevents.manager.server.ServerVersion
+import com.github.retrooper.packetevents.protocol.component.builtin.item.ItemSwingAnimation
+import com.github.retrooper.packetevents.protocol.player.InteractionHand
+import com.github.retrooper.packetevents.wrapper.play.server.*
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerEntityAnimation.EntityAnimationType
-import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerEntityHeadLook
-import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerEntityRotation
-import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerEntityStatus
 import org.bukkit.Material
 import org.bukkit.command.CommandSender
 import org.bukkit.entity.ArmorStand
@@ -43,20 +44,29 @@ class Exorcist : BaseToggleTroll() {
                     else -> null
                 }
 
-                val animation = if (status != null)
-                    WrapperPlayServerEntityStatus(entity.entityId, status)
-                else
-                    WrapperPlayServerEntityAnimation(entity.entityId, EntityAnimationType.SWING_MAIN_ARM)
-                val look = WrapperPlayServerEntityRotation(entity.entityId, MathUtil.random(0f, 255f), MathUtil.random(0f, 255f), entity.isOnGround)
-                val head = WrapperPlayServerEntityHeadLook(entity.entityId, MathUtil.random(0f, 255f))
+                val packets = mutableListOf(
+                    // look
+                    WrapperPlayServerEntityRotation(entity.entityId, MathUtil.random(0f, 255f), MathUtil.random(0f, 255f), entity.isOnGround),
+                    // head
+                    WrapperPlayServerEntityHeadLook(entity.entityId, MathUtil.random(0f, 255f))
+                )
+                if (configBooleanOr("swingArms", true))
+                    packets.add(if (status != null)
+                        WrapperPlayServerEntityStatus(entity.entityId, status)
+                    else {
+                        if (PacketEvents.getAPI().serverManager.version.isOlderThan(ServerVersion.V_26_3))
+                            WrapperPlayServerEntityAnimation(entity.entityId, EntityAnimationType.SWING_MAIN_ARM)
+                        else
+                            WrapperPlayServerSwingAnimation(entity.entityId, InteractionHand.MAIN_HAND, ItemSwingAnimation(ItemSwingAnimation.Type.WHACK, 6))
+                    })
 
                 if (hasFlag(target, "local")) {
-                    target.sendPacket(animation, look, head)
+                    target.sendPacket(*packets.toTypedArray())
                 } else for (player in target.world.players) {
                     // This entity should be within 64 blocks from *this* player
                     if (entity.location.distanceSquared(player.location) > 64.0 * 64.0)
                         continue
-                    player.rb.sendPacket(animation, look, head)
+                    player.rb.sendPacket(*packets.toTypedArray())
                 }
             }
         }, 0, 1, 3)
