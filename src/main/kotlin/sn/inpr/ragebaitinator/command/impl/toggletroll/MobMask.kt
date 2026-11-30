@@ -39,7 +39,7 @@ class MobMask : BaseMobTroll(), PacketEventSendSubscriber {
 
         setField(target, "mask", mask)
         setField(target, "masked", ConcurrentHashMap.newKeySet<Int>())
-        resend(target)
+        refreshMobs(target, currentlyMasked = false)
         return placeholdersOr("init", "%prefix% %c1%%player% %c2%now sees every mob as a %c1%%mask%", target)
             .put("mask", name)
     }
@@ -48,13 +48,21 @@ class MobMask : BaseMobTroll(), PacketEventSendSubscriber {
         = placeholdersOr("deinit", "%prefix% %c1%%player% %c2%can tell the mobs apart again", target)
 
     override fun onRemovePlayer(player: RbPlayer, reason: RemoveReason) {
-        if (player.isOnline && reason != RemoveReason.LOGOUT)
-            resend(player)
+        if (reason != RemoveReason.LOGOUT && player.isOnline)
+            refreshMobs(player)
     }
 
     // hiding and showing an entity makes the server send it over again, going through the masking this time
-    private fun resend(player: RbPlayer) {
-        for (mob in player.nearbyEntities(80.0).filterIsInstance<Mob>()) {
+    private fun refreshMobs(player: RbPlayer, currentlyMasked: Boolean = true) {
+        val mobs = if (currentlyMasked) {
+            val masked = getField<MutableSet<Int>>(player, "masked") ?: return
+            val bukkitMobs = player.world.entities.filterIsInstance<Mob>()
+            masked.mapNotNull { maskedId -> bukkitMobs.find { it.entityId == maskedId } }
+        } else {
+            player.world.entities.filterIsInstance<Mob>()
+        }
+
+        for (mob in mobs) {
             player.hideEntity(mob)
             player.showEntity(mob)
         }
