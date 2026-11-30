@@ -8,6 +8,7 @@ import org.bukkit.event.Cancellable
 import org.bukkit.event.Event
 import org.bukkit.event.player.PlayerEvent
 import org.bukkit.scheduler.BukkitTask
+import sn.inpr.ragebaitinator.Main.Companion.configuration
 import sn.inpr.ragebaitinator.Main.Companion.language
 import sn.inpr.ragebaitinator.command.CommandManager
 import sn.inpr.ragebaitinator.gui.GuiHandler
@@ -131,7 +132,10 @@ abstract class BaseCommand {
     fun rollbackOwner(player: RbPlayer): String = "${info.name}:${player.uuid}"
     fun rollbackOwner(player: Player): String = rollbackOwner(player.rb)
 
-    fun languageOr(key: String, default: String) = language.getString("commands.${info.name}.$key") ?: default
+    fun languageOr(key: String, default: String) = language.getString("commands.${info.name.lowercase()}.$key") ?: default
+
+    // config stuff
+    fun configIntOr(key: String, default: Int) = configuration.intOr("commands.${info.name.lowercase()}.$key", default)
 
     fun placeholdersOr(key: String, default: String) = Placeholders(languageOr(key, default))
     fun placeholdersOr(key: String, default: String, player: RbPlayer) = placeholdersOr(key, default).put("player", player.name)

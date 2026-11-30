@@ -92,7 +92,11 @@ class Genie : BaseToggleTroll(), AsyncPlayerChatSubscriber {
             // mob pass
             val mobs: MutableList<LivingEntity> = mutableListOf()
             for ([_, plural, type] in genieMobs.filter { [singular, plural] -> m(plural) || m(singular) }) {
-                val amount = if (m(plural)) 5 else 1
+                val amount = if (m(plural))
+                    configIntOr("mobPluralGroupSize", 3).coerceIn(1, 100)
+                else
+                    configIntOr("mobSingleGroupSize", 1).coerceIn(1, 100)
+
                 repeat(amount) {
                     val entity = event.player.world.spawnEntity(LocationUtil.locationRelativeYaw(event.player, 180, 6.0), type)
                     if (entity is Rabbit)

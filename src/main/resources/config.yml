@@ -3,3 +3,8 @@ commands:
     pageSize: 10
   history:
     pageSize: 10
+  genie:
+    # How many mobs will spawn if a player types their pluralized name in chat. This is hard capped at 100
+    mobPluralGroupSize: 3
+    # How many mobs will spawn if a player types their singularized name in chat. This is hard capped at 100
+    mobSingleGroupSize: 1
