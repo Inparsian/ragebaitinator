@@ -19,7 +19,7 @@ import sn.inpr.ragebaitinator.integrations.PAPIExpansion
 import sn.inpr.ragebaitinator.listeners.BukkitEventListener
 import sn.inpr.ragebaitinator.listeners.PacketListener
 import sn.inpr.ragebaitinator.utility.TimeUtil
-import sn.inpr.ragebaitinator.world.PlayerWorldManager
+import sn.inpr.ragebaitinator.world.PocketDimensionManager
 
 class Main : JavaPlugin() {
     companion object {
@@ -82,7 +82,7 @@ class Main : JavaPlugin() {
                 player.closeInventory()
         }
 
-        PlayerWorldManager.releaseAll()
+        PocketDimensionManager.releaseAll()
 
         PacketEvents.getAPI().eventManager.unregisterListener(listener)
         info("Goodbye!")

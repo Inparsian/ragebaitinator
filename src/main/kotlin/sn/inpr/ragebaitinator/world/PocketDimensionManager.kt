@@ -2,15 +2,15 @@ package sn.inpr.ragebaitinator.world
 
 import org.bukkit.*
 import sn.inpr.ragebaitinator.Log.info
-import sn.inpr.ragebaitinator.database.PlayerWorlds
+import sn.inpr.ragebaitinator.database.Worlds
 import sn.inpr.ragebaitinator.type.RbPlayer
 
-object PlayerWorldManager {
+object PocketDimensionManager {
     val worlds = mutableMapOf<RbPlayer, World>()
 
     init {
         // Unload dangling worlds that maybe won't be used anymore. Maybe.
-        val dangling = PlayerWorlds.getAllPlayerWorlds()
+        val dangling = Worlds.getAllWorlds()
         for ((val uuid, val name) in dangling) {
             val world = Bukkit.getWorld(name)
             if (world != null) {
@@ -19,18 +19,19 @@ object PlayerWorldManager {
                 info("Unloaded dangling world $name for player $uuid")
             }
         }
-        PlayerWorlds.clear()
+        Worlds.clear()
     }
 
     @Suppress("UNCHECKED_CAST")
-    fun make(player: RbPlayer, generator: WorldGenerator) {
+    fun make(player: RbPlayer, generator: PocketDimension): World? {
         val name = "ragebaitinator_${generator.name.lowercase()}_${player.uuid}"
         if (worlds[player]?.name?.let { it != name } == true)
             release(player)
 
-        if (worlds.containsKey(player)) {
+        return if (worlds.containsKey(player)) {
             val world = worlds[player]!!
             player.teleport(world.spawnLocation.add(0.5, 0.0, 0.5))
+            world
         } else {
             val world = WorldCreator.name(name)
                 .generator(generator)
@@ -48,9 +49,10 @@ object PlayerWorldManager {
                 }
 
                 worlds[player] = world
-                PlayerWorlds.addPlayerWorld(player.uuid, name)
+                Worlds.addWorld(player.uuid, name)
                 player.teleport(world.spawnLocation.add(0.5, 0.0, 0.5))
             }
+            world
         }
     }
 
@@ -61,7 +63,7 @@ object PlayerWorldManager {
             Bukkit.unloadWorld(world, false)
             folder.deleteRecursively()
             info("Released world for ${player.name} (${world.name})")
-            PlayerWorlds.removePlayerWorld(player.uuid)
+            Worlds.removeWorld(player.uuid)
         }
     }
 

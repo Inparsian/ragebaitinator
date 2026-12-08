@@ -5,11 +5,11 @@ import sn.inpr.ragebaitinator.database.SQLite.perform
 import java.util.*
 
 /**
- * Not responsible for world management by itself, only for keeping track of player worlds
+ * Not responsible for world management by itself, only for keeping track of pocket dimensions
  * so we can detect dangling worlds
  */
-object PlayerWorlds {
-    data class PlayerWorldEntry(val uuid: String, val name: String)
+object Worlds {
+    data class WorldEntry(val uuid: String, val name: String)
 
     fun initialize() {
         // assert table exists
@@ -19,7 +19,7 @@ object PlayerWorlds {
                 ");")
     }
 
-    fun addPlayerWorld(uuid: String, name: String) {
+    fun addWorld(uuid: String, name: String) {
         SQLite.prepare("INSERT OR REPLACE INTO worlds (uuid, name) VALUES (?, ?);") { statement ->
             statement.setString(1, uuid)
             statement.setString(2, name)
@@ -27,22 +27,22 @@ object PlayerWorlds {
         }
     }
 
-    fun addPlayerWorld(uuid: UUID, name: String) = addPlayerWorld(uuid.toString(), name)
+    fun addWorld(uuid: UUID, name: String) = addWorld(uuid.toString(), name)
 
-    fun removePlayerWorld(uuid: String) {
+    fun removeWorld(uuid: String) {
         SQLite.prepare("DELETE FROM worlds WHERE uuid = ?;") { statement ->
             statement.setString(1, uuid)
             statement.execute()
         }
     }
 
-    fun removePlayerWorld(uuid: UUID) = removePlayerWorld(uuid.toString())
+    fun removeWorld(uuid: UUID) = removeWorld(uuid.toString())
 
-    fun getAllPlayerWorlds(): List<PlayerWorldEntry> {
+    fun getAllWorlds(): List<WorldEntry> {
         val resultSet = execute("SELECT * FROM worlds;") ?: return emptyList()
-        val worlds = mutableListOf<PlayerWorldEntry>()
+        val worlds = mutableListOf<WorldEntry>()
         while (resultSet.next()) {
-            worlds.add(PlayerWorldEntry(
+            worlds.add(WorldEntry(
                 uuid = resultSet.getString("uuid"),
                 name = resultSet.getString("name")
             ))

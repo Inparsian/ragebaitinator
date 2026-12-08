@@ -4,11 +4,12 @@ import org.bukkit.Location
 import org.bukkit.Material
 import org.bukkit.World
 import org.bukkit.generator.WorldInfo
-import sn.inpr.ragebaitinator.world.WorldGenerator
+import sn.inpr.ragebaitinator.utility.MathUtil
+import sn.inpr.ragebaitinator.world.PocketDimension
 import java.util.*
 
 /** Level 0 */
-class BackroomsGenerator(private val pathWidth: Int = 4) : WorldGenerator() {
+class BackroomsGenerator(private val pathWidth: Int = 4) : PocketDimension() {
     override val name = "Backrooms"
 
     private companion object {
@@ -93,15 +94,7 @@ class BackroomsGenerator(private val pathWidth: Int = 4) : WorldGenerator() {
     private fun chance(seed: Long, tag: Long, x: Int, z: Int, extra: Int): Double {
         var state = seed
         for (part in longArrayOf(tag, x.toLong(), z.toLong(), extra.toLong()))
-            state = mix(state xor mix(part))
+            state = MathUtil.mix64(state xor MathUtil.mix64(part))
         return (state ushr 11) * (1.0 / (1L shl 53))
-    }
-
-    // SplitMix64's finalizer
-    private fun mix(value: Long): Long {
-        var z = value + -0x61c8864680b583ebL
-        z = (z xor (z ushr 30)) * -0x40a7b892e31b1a47L
-        z = (z xor (z ushr 27)) * -0x6b2fb644ecceee15L
-        return z xor (z ushr 31)
     }
 }

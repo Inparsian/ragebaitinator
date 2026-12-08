@@ -4,10 +4,11 @@ import org.bukkit.Location
 import org.bukkit.Material
 import org.bukkit.World
 import org.bukkit.generator.WorldInfo
-import sn.inpr.ragebaitinator.world.WorldGenerator
+import sn.inpr.ragebaitinator.utility.MathUtil
+import sn.inpr.ragebaitinator.world.PocketDimension
 import java.util.*
 
-class MazeGenerator(private val pathWidth: Int, private val wallHeight: Int = 4, private val wallThickness: Int = 1) : WorldGenerator() {
+class MazeGenerator(private val pathWidth: Int, private val wallHeight: Int = 4, private val wallThickness: Int = 1) : PocketDimension() {
     override val name = "Maze"
 
     private companion object {
@@ -227,15 +228,7 @@ class MazeLayout(private val seed: Long) {
     private fun hash(vararg parts: Long): Long {
         var state = seed
         for (part in parts)
-            state = mix(state xor mix(part))
+            state = MathUtil.mix64(state xor MathUtil.mix64(part))
         return state
-    }
-
-    // SplitMix64's finalizer
-    private fun mix(value: Long): Long {
-        var z = value + -0x61c8864680b583ebL
-        z = (z xor (z ushr 30)) * -0x40a7b892e31b1a47L
-        z = (z xor (z ushr 27)) * -0x6b2fb644ecceee15L
-        return z xor (z ushr 31)
     }
 }

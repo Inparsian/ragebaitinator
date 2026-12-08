@@ -6,7 +6,7 @@ import org.bukkit.generator.ChunkGenerator
 import org.bukkit.generator.WorldInfo
 import java.util.*
 
-abstract class WorldGenerator : ChunkGenerator() {
+abstract class PocketDimension : ChunkGenerator() {
     abstract val name: String
 
     @Suppress("OVERRIDE_DEPRECATION")
@@ -17,7 +17,7 @@ abstract class WorldGenerator : ChunkGenerator() {
     abstract fun generateSurface(worldInfo: WorldInfo, chunkX: Int, chunkZ: Int, chunkData: ChunkData)
 
     /**
-     * Ragebaitinator worlds should be able to generate surface at the very least.
+     * Pocket dimensions should be able to generate surface at the very least.
      * Other aspects of world generation are up to the generator implementation.
      */
     final override fun shouldGenerateSurface(): Boolean = true

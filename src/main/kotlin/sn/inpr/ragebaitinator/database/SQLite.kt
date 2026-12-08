@@ -26,7 +26,7 @@ object SQLite {
                 connection = open()
 
                 CommandHistory.initialize()
-                PlayerWorlds.initialize()
+                Worlds.initialize()
                 // we attempt to init Blocks during the plugin's enable phase
                 Bukkit.getPluginManager().registerEvents(Blocks, Main.plugin)
                 Blocks.initialize()

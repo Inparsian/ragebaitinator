@@ -32,4 +32,12 @@ object MathUtil {
     fun random(min: Long, max: Long): Long = min + ((max - min) * Math.random()).toLong()
     fun random(min: Float, max: Float): Float = min + (max - min) * Math.random().toFloat()
     fun randomBool(threshold: Double = 0.5): Boolean = Math.random() < threshold
+
+    /** Spreads smaller bits across the entire long space using SplitMix64's final avalanche. */
+    fun mix64(value: Long): Long {
+        var z = value + -0x61c8864680b583ebL
+        z = (z xor (z ushr 30)) * -0x40a7b892e31b1a47L
+        z = (z xor (z ushr 27)) * -0x6b2fb644ecceee15L
+        return z xor (z ushr 31)
+    }
 }
