@@ -4,19 +4,28 @@ import org.bukkit.Location
 import org.bukkit.Material
 import org.bukkit.World
 import org.bukkit.generator.WorldInfo
+import sn.inpr.ragebaitinator.Main
 import sn.inpr.ragebaitinator.utility.MathUtil
 import sn.inpr.ragebaitinator.world.PocketDimension
 import java.util.*
 
-class MazeGenerator(private val pathWidth: Int, private val wallHeight: Int = 4, private val wallThickness: Int = 1) : PocketDimension() {
+class MazeGenerator(private val pathWidth: Int, private val wallHeight: Int, private val wallThickness: Int) : PocketDimension() {
     override val name = "Maze"
 
     private companion object {
         const val FLOOR_Y = 0
-        val FLOOR = Material.SMOOTH_STONE
-        val WALL = Material.STONE_BRICKS
-        val CEILING = Material.BARRIER
+        const val CONFIG_KEY = "commands.maze"
+        val DEFAULT_FLOOR = Material.SMOOTH_STONE
+        val DEFAULT_WALL = Material.STONE_BRICKS
+        val DEFAULT_CEILING = Material.BARRIER
     }
+
+    // get these from the config once and use them for the rest of the generator's lifetime,
+    // so there's no overhead from per-block config fetching + config changes don't cause generation
+    // inconsistencies
+    private val floor = Main.configuration.stringOr("$CONFIG_KEY.floor", DEFAULT_FLOOR.name).let { Material.matchMaterial(it) ?: DEFAULT_FLOOR }
+    private val wall = Main.configuration.stringOr("$CONFIG_KEY.wall", DEFAULT_WALL.name).let { Material.matchMaterial(it) ?: DEFAULT_WALL }
+    private val ceiling = Main.configuration.stringOr("$CONFIG_KEY.ceiling", DEFAULT_CEILING.name).let { Material.matchMaterial(it) ?: DEFAULT_CEILING }
 
     private val pitch = pathWidth + wallThickness
 
@@ -25,10 +34,10 @@ class MazeGenerator(private val pathWidth: Int, private val wallHeight: Int = 4,
         val top = FLOOR_Y + wallHeight + 1
         for (x in 0..15) {
             for (z in 0..15) {
-                chunkData.setBlock(x, FLOOR_Y, z, FLOOR)
-                chunkData.setBlock(x, top, z, CEILING)
+                chunkData.setBlock(x, FLOOR_Y, z, floor)
+                chunkData.setBlock(x, top, z, ceiling)
                 if (isWall(layout, chunkX * 16 + x, chunkZ * 16 + z))
-                    chunkData.setRegion(x, FLOOR_Y + 1, z, x + 1, top, z + 1, WALL)
+                    chunkData.setRegion(x, FLOOR_Y + 1, z, x + 1, top, z + 1, wall)
             }
         }
     }

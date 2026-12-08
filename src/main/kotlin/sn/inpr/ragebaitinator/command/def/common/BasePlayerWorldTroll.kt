@@ -58,16 +58,16 @@ abstract class BasePlayerWorldTroll(
     }
 
     final override fun onRemovePlayer(player: RbPlayer, reason: RemoveReason) {
-        PocketDimensionManager.release(player)
         getField<Location>(player, OLD_LOCATION)?.let { player.teleport(it) }
         getField<GameMode>(player, OLD_GAME_MODE)?.let { Tasks.runTaskLater({ player.gameMode = it }, 1) }
+        PocketDimensionManager.release(player)
     }
 
     override fun onPlayerMove(event: PlayerMoveEvent) {
         if (!escapable) {
             val player = event.player
             val world = getField<World>(player, WORLD)
-            if (world != null && PocketDimensionManager.worlds.containsValue(world))
+            if (world != null && hasPlayer(event.player))
                 when (event) {
                     is PlayerTeleportEvent -> if (event.to?.world !== world)
                         event.isCancelled = true

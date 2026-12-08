@@ -17,7 +17,11 @@ import sn.inpr.ragebaitinator.world.generator.MazeGenerator
     removeOn = [ CommandInfo.RemoveOn.LOGOUT ]
 )
 class Maze : BasePlayerWorldTroll() {
-    override fun generator() = MazeGenerator(3)
+    override fun generator() = MazeGenerator(
+        configIntOr("pathWidth", 3),
+        configIntOr("wallHeight", 4),
+        configIntOr("wallThickness", 1)
+    )
 
     override fun enter(sender: CommandSender, target: RbPlayer, args: Args): Placeholders =
         placeholdersOr("init", "%prefix% %c1%%player% %c2%is now in a maze", target)

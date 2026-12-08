@@ -20,6 +20,15 @@ object PocketDimensionManager {
             }
         }
         PocketDimensions.clear()
+
+        // In case they somehow aren't caught by SQLite
+        for (world in Bukkit.getWorlds()) {
+            if (world.name.startsWith("ragebaitinator_")) {
+                Bukkit.unloadWorld(world, false)
+                world.worldFolder.deleteRecursively()
+                info("Unloaded dangling world ${world.name}. This was not caught by SQLite, so this may be a bug!")
+            }
+        }
     }
 
     @Suppress("UNCHECKED_CAST")
@@ -59,10 +68,15 @@ object PocketDimensionManager {
     fun release(player: RbPlayer) {
         val world = worlds.remove(player)
         if (world != null) {
+            // if our other methods of getting everyone out before unloading the world fail,
+            // this is our hail mary to get everyone out before we unload the world so it can be
+            for (other in world.players) {
+                other.teleport(Bukkit.getWorlds().first().spawnLocation.add(0.5, 0.0, 0.5))
+            }
+
             val folder = world.worldFolder
             Bukkit.unloadWorld(world, false)
             folder.deleteRecursively()
-            info("Released world for ${player.name} (${world.name})")
             PocketDimensions.removeWorld(player.uuid)
         }
     }

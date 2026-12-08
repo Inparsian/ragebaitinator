@@ -11,3 +11,16 @@ commands:
   exorcist:
     # Whether to swing entity's arms
     swingArms: true
+  maze:
+    # The width of the path in blocks
+    pathWidth: 3
+    # The height of the walls in blocks
+    wallHeight: 4
+    # The thickness of the walls in blocks
+    wallThickness: 1
+    # The material of the floor. This falls back to the default SMOOTH_STONE if the material is invalid or not a block
+    floor: "SMOOTH_STONE"
+    # The material of the walls. This falls back to the default STONE_BRICKS if the material is invalid or not a block
+    wall: "STONE_BRICKS"
+    # The material of the ceiling. This falls back to the default BARRIER if the material is invalid or not a block
+    ceiling: "BARRIER"
