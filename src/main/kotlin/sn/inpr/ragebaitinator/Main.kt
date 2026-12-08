@@ -19,6 +19,7 @@ import sn.inpr.ragebaitinator.integrations.PAPIExpansion
 import sn.inpr.ragebaitinator.listeners.BukkitEventListener
 import sn.inpr.ragebaitinator.listeners.PacketListener
 import sn.inpr.ragebaitinator.utility.TimeUtil
+import sn.inpr.ragebaitinator.world.PlayerWorldManager
 
 class Main : JavaPlugin() {
     companion object {
@@ -80,6 +81,8 @@ class Main : JavaPlugin() {
             if (player.openInventory.topInventory.holder is Menu)
                 player.closeInventory()
         }
+
+        PlayerWorldManager.releaseAll()
 
         PacketEvents.getAPI().eventManager.unregisterListener(listener)
         info("Goodbye!")
