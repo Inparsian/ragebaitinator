@@ -24,11 +24,14 @@ object PlayerWorldManager {
 
     @Suppress("UNCHECKED_CAST")
     fun make(player: RbPlayer, generator: WorldGenerator) {
+        val name = "ragebaitinator_${generator.name.lowercase()}_${player.uuid}"
+        if (worlds[player]?.name?.let { it != name } == true)
+            release(player)
+
         if (worlds.containsKey(player)) {
             val world = worlds[player]!!
             player.teleport(world.spawnLocation.add(0.5, 0.0, 0.5))
         } else {
-            val name = "ragebaitinator_${generator.name.lowercase()}_${player.uuid}"
             val world = WorldCreator.name(name)
                 .generator(generator)
                 .createWorld()
