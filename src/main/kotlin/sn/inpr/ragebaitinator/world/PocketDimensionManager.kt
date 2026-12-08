@@ -2,7 +2,7 @@ package sn.inpr.ragebaitinator.world
 
 import org.bukkit.*
 import sn.inpr.ragebaitinator.Log.info
-import sn.inpr.ragebaitinator.database.Worlds
+import sn.inpr.ragebaitinator.database.PocketDimensions
 import sn.inpr.ragebaitinator.type.RbPlayer
 
 object PocketDimensionManager {
@@ -10,7 +10,7 @@ object PocketDimensionManager {
 
     init {
         // Unload dangling worlds that maybe won't be used anymore. Maybe.
-        val dangling = Worlds.getAllWorlds()
+        val dangling = PocketDimensions.getAllWorlds()
         for ((val uuid, val name) in dangling) {
             val world = Bukkit.getWorld(name)
             if (world != null) {
@@ -19,7 +19,7 @@ object PocketDimensionManager {
                 info("Unloaded dangling world $name for player $uuid")
             }
         }
-        Worlds.clear()
+        PocketDimensions.clear()
     }
 
     @Suppress("UNCHECKED_CAST")
@@ -49,7 +49,7 @@ object PocketDimensionManager {
                 }
 
                 worlds[player] = world
-                Worlds.addWorld(player.uuid, name)
+                PocketDimensions.addWorld(player.uuid, name)
                 player.teleport(world.spawnLocation.add(0.5, 0.0, 0.5))
             }
             world
@@ -63,7 +63,7 @@ object PocketDimensionManager {
             Bukkit.unloadWorld(world, false)
             folder.deleteRecursively()
             info("Released world for ${player.name} (${world.name})")
-            Worlds.removeWorld(player.uuid)
+            PocketDimensions.removeWorld(player.uuid)
         }
     }
 

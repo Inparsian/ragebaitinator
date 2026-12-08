@@ -8,11 +8,12 @@ import java.util.*
  * Not responsible for world management by itself, only for keeping track of pocket dimensions
  * so we can detect dangling worlds
  */
-object Worlds {
-    data class WorldEntry(val uuid: String, val name: String)
+object PocketDimensions {
+    data class PocketDimensionEntry(val uuid: String, val name: String)
 
     fun initialize() {
         // assert table exists
+        // no i'm not going to rename the worlds table
         perform("CREATE TABLE IF NOT EXISTS worlds (" +
                 "uuid VARCHAR(36) PRIMARY KEY," +
                 "name VARCHAR(255) NOT NULL" +
@@ -38,11 +39,11 @@ object Worlds {
 
     fun removeWorld(uuid: UUID) = removeWorld(uuid.toString())
 
-    fun getAllWorlds(): List<WorldEntry> {
+    fun getAllWorlds(): List<PocketDimensionEntry> {
         val resultSet = execute("SELECT * FROM worlds;") ?: return emptyList()
-        val worlds = mutableListOf<WorldEntry>()
+        val worlds = mutableListOf<PocketDimensionEntry>()
         while (resultSet.next()) {
-            worlds.add(WorldEntry(
+            worlds.add(PocketDimensionEntry(
                 uuid = resultSet.getString("uuid"),
                 name = resultSet.getString("name")
             ))
