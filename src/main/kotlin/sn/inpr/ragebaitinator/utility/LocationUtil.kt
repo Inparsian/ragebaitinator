@@ -134,14 +134,13 @@ object LocationUtil {
 
     fun isFinite(vector: Vector): Boolean = vector.x.isFinite() && vector.y.isFinite() && vector.z.isFinite()
 
-    private fun msqrt(x: Int, y: Int) = (x - y) * (x - y)
-    fun cylinder(center: Vector, radius: Double, height: Int): Set<Vector> {
+    fun cylinder(center: Vector, radius: Int, height: Int): Set<Vector> {
         val blocks: MutableSet<Vector> = mutableSetOf()
 
-        for (x in center.blockX - radius.toInt()..center.blockX + radius.toInt()) {
-            for (z in center.blockZ - radius.toInt()..center.blockZ + radius.toInt()) {
+        for (x in center.blockX - radius..center.blockX + radius) {
+            for (z in center.blockZ - radius..center.blockZ + radius) {
                 for (y in center.blockY..<center.blockY + height) {
-                    val dist = msqrt(center.blockX, x) + msqrt(center.blockZ, z)
+                    val dist = MathUtil.squaredDiffSum(center.blockX to x, center.blockZ to z)
                     if (dist < radius * radius) {
                         blocks.add(Vector(x, y, z))
                     }
@@ -152,13 +151,13 @@ object LocationUtil {
         return blocks.toSet()
     }
 
-    fun sphere(center: Vector, radius: Double): Set<Vector> {
+    fun sphere(center: Vector, radius: Int): Set<Vector> {
         val blocks: MutableSet<Vector> = mutableSetOf()
 
-        for (x in center.blockX - radius.toInt()..center.blockX + radius.toInt()) {
-            for (z in center.blockZ - radius.toInt()..center.blockZ + radius.toInt()) {
-                for (y in center.blockY - radius.toInt()..center.blockY + radius.toInt()) {
-                    val dist = msqrt(center.blockX, x) + msqrt(center.blockZ, z) + msqrt(center.blockY, y)
+        for (x in center.blockX - radius..center.blockX + radius) {
+            for (z in center.blockZ - radius..center.blockZ + radius) {
+                for (y in center.blockY - radius..center.blockY + radius) {
+                    val dist = MathUtil.squaredDiffSum(center.blockX to x, center.blockZ to z, center.blockY to y)
                     if (dist < radius * radius) {
                         blocks.add(Vector(x, y, z))
                     }

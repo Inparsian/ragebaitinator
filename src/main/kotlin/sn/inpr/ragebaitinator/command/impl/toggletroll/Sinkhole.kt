@@ -39,7 +39,7 @@ class Sinkhole : BaseToggleTroll(), EntityDamageSubscriber {
 
         for (y in player.location.y.toInt() downTo LocationUtil.downHeightLimit) {
             val vector: Vector = player.location.toVector().setY(y)
-            val cylinder: Set<Vector> = LocationUtil.cylinder(vector, 8.0, 1)
+            val cylinder: Set<Vector> = LocationUtil.cylinder(vector, 8, 1)
             for (vec in cylinder) {
                 val loc: Location = vec.toLocation(player.world)
                 if (loc.block.type.isSolid)
@@ -69,7 +69,7 @@ class Sinkhole : BaseToggleTroll(), EntityDamageSubscriber {
     override fun init(sender: CommandSender, target: RbPlayer, args: Args): Placeholders {
         setField(target, "sinkhole", SinkholeState(target.location, target.location))
 
-        val initCylinder = LocationUtil.cylinder(target.location.toVector().add(Vector(0.0, -2.0, 0.0)), 2.0, 3)
+        val initCylinder = LocationUtil.cylinder(target.location.toVector().add(Vector(0.0, -2.0, 0.0)), 2, 3)
         sink(initCylinder, target)
 
         setTaskTimer(target, {
@@ -83,7 +83,7 @@ class Sinkhole : BaseToggleTroll(), EntityDamageSubscriber {
                 val holeLocation = sinkhole.startLocation.toVector().setY(target.location.y).toLocation(target.world)
 
                 if (target.location.y < sinkhole.pastPlayerLocation.y) {
-                    sink(LocationUtil.cylinder(holeLocation.toVector().add(Vector(0.0, -3.0, 0.0)), 2.0, 4), target)
+                    sink(LocationUtil.cylinder(holeLocation.toVector().add(Vector(0.0, -3.0, 0.0)), 2, 4), target)
                     sinkhole.pastPlayerLocation = target.location
                 } else if (target.location.y > sinkhole.pastPlayerLocation.y) {
                     target.teleportRetainVelocity(sinkhole.pastPlayerLocation.clone().add(0.0, -1.0, 0.0))

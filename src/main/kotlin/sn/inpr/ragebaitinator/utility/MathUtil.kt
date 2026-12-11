@@ -40,4 +40,10 @@ object MathUtil {
         z = (z xor (z ushr 27)) * -0x6b2fb644ecceee15L
         return z xor (z ushr 31)
     }
+
+    /** Returns the square of the difference between two numbers. */
+    fun squaredDiff(a: Int, b: Int): Int = (a - b) * (a - b)
+
+    /** Returns the sum of the squares of the differences between pairs of numbers. */
+    fun squaredDiffSum(vararg nums: Pair<Int, Int>): Int = nums.sumOf { [a, b] -> squaredDiff(a, b) }
 }

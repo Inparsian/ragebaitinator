@@ -69,7 +69,7 @@ class Radiation : BaseToggleTroll() {
 
         setTaskTimer(target, {
             if (hasFlag(target, "plants")) {
-                val sphere = LocationUtil.sphere(target.location.toVector(), 5.0)
+                val sphere = LocationUtil.sphere(target.location.toVector(), 5)
                 val changes = mutableListOf<Pair<Block, Material>>()
                 for (vector in sphere) {
                     if (!MathUtil.randomBool(0.0075))

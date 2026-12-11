@@ -47,7 +47,7 @@ class Crumble : BaseToggleTroll() {
 
         setTaskTimer(target, {
             val blockified = LocationUtil.blockify(target.location, false).toVector()
-            val sphere = LocationUtil.sphere(blockified, 4.5)
+            val sphere = LocationUtil.sphere(blockified, 4)
             for (vector in sphere) {
                 if (!vector.toLocation(target.world).block.type.isSolid)
                     continue
