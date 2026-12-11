@@ -14,6 +14,7 @@ import sn.inpr.ragebaitinator.command.CommandManager
 import sn.inpr.ragebaitinator.command.def.CommandInfo
 import sn.inpr.ragebaitinator.command.def.RemoveReason
 import sn.inpr.ragebaitinator.gui.GuiHandler
+import sn.inpr.ragebaitinator.world.PocketDimensionManager
 
 fun interface PlayerJoinSubscriber { fun onPlayerJoin(event: PlayerJoinEvent) }
 fun interface PlayerQuitSubscriber { fun onPlayerQuit(event: PlayerQuitEvent) }
@@ -140,6 +141,7 @@ object BukkitEventListener : Listener {
     fun onPlayerMove(event: PlayerMoveEvent) = interceptBukkitEvent(event)
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     fun onPlayerTeleportMonitor(event: PlayerTeleportEvent) {
+        PocketDimensionManager.onTeleport(event.player, event)
         for (command in CommandManager.commands)
             if (command is PlayerTeleportMonitorSubscriber) command.onPlayerTeleportMonitor(event)
     }

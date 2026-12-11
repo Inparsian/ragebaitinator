@@ -1,12 +1,15 @@
 package sn.inpr.ragebaitinator.world
 
 import org.bukkit.*
+import org.bukkit.entity.Player
+import org.bukkit.event.player.PlayerTeleportEvent
 import sn.inpr.ragebaitinator.Log.info
 import sn.inpr.ragebaitinator.database.PocketDimensions
 import sn.inpr.ragebaitinator.type.RbPlayer
 
 object PocketDimensionManager {
     val worlds = mutableMapOf<RbPlayer, World>()
+    val oldLocations = mutableMapOf<Player, Location>()
 
     init {
         // Unload dangling worlds that maybe won't be used anymore. Maybe.
@@ -29,6 +32,13 @@ object PocketDimensionManager {
                 info("Unloaded dangling world ${world.name}. This was not caught by SQLite, so this may be a bug!")
             }
         }
+    }
+
+    fun onTeleport(player: Player, event: PlayerTeleportEvent) {
+        if (worlds.values.any { it == event.to?.world })
+            oldLocations[player] = event.from
+        else
+            oldLocations.remove(player)
     }
 
     @Suppress("UNCHECKED_CAST")
@@ -70,8 +80,9 @@ object PocketDimensionManager {
         if (world != null) {
             // if our other methods of getting everyone out before unloading the world fail,
             // this is our hail mary to get everyone out before we unload the world so it can be
-            for (other in world.players) {
-                other.teleport(Bukkit.getWorlds().first().spawnLocation.add(0.5, 0.0, 0.5))
+            for (player in world.players) {
+                val location = oldLocations.remove(player) ?: Bukkit.getWorlds().first().spawnLocation.add(0.5, 0.0, 0.5)
+                player.teleport(location)
             }
 
             val folder = world.worldFolder
