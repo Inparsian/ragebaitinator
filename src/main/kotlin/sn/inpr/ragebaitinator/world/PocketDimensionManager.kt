@@ -1,11 +1,16 @@
 package sn.inpr.ragebaitinator.world
 
-import org.bukkit.*
+import org.bukkit.Bukkit
+import org.bukkit.Location
+import org.bukkit.World
+import org.bukkit.WorldCreator
 import org.bukkit.entity.Player
 import org.bukkit.event.player.PlayerTeleportEvent
 import sn.inpr.ragebaitinator.Log.info
+import sn.inpr.ragebaitinator.Log.warn
 import sn.inpr.ragebaitinator.database.PocketDimensions
 import sn.inpr.ragebaitinator.type.RbPlayer
+import sn.inpr.ragebaitinator.utility.LocationUtil.trySetGameRule
 
 object PocketDimensionManager {
     val worlds = mutableMapOf<RbPlayer, World>()
@@ -29,7 +34,7 @@ object PocketDimensionManager {
             if (world.name.startsWith("ragebaitinator_")) {
                 Bukkit.unloadWorld(world, false)
                 world.worldFolder.deleteRecursively()
-                info("Unloaded dangling world ${world.name}. This was not caught by SQLite, so this may be a bug!")
+                warn("Unloaded dangling world ${world.name}. This was not caught by SQLite, so this may be a bug!")
             }
         }
     }
@@ -57,14 +62,12 @@ object PocketDimensionManager {
                 .createWorld()
 
             if (world == null) {
-                info("Failed to create world for ${player.name} (${player.uuid})")
+                warn("Failed to create world for ${player.name} (${player.uuid})")
             } else {
                 world.apply {
-                    // lol what
-                    val spawnMobs = Registry.GAME_RULE.get(NamespacedKey.minecraft("spawn_mobs")) as GameRule<Boolean>
-                    setGameRule(spawnMobs, false)
-                    val advanceTime = Registry.GAME_RULE.get(NamespacedKey.minecraft("advance_time")) as GameRule<Boolean>
-                    setGameRule(advanceTime, false)
+                    trySetGameRule("spawn_mobs", false)
+                    trySetGameRule("advance_time", false)
+                    trySetGameRule("advance_weather", false)
                 }
 
                 worlds[player] = world

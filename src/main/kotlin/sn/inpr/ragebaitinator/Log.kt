@@ -7,4 +7,5 @@ object Log {
     const val PREFIX = "%#f33%[Ragebaitinator]"
 
     fun info(message: String) = Bukkit.getLogger().info(translateAltColorCode('&', "$PREFIX &r$message&r"))
+    fun warn(message: String) = Bukkit.getLogger().warning(translateAltColorCode('&', "$PREFIX &r$message&r"))
 }

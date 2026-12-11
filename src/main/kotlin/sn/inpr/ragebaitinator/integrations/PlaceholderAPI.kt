@@ -5,7 +5,7 @@ import me.clip.placeholderapi.expansion.PlaceholderExpansion
 import org.bukkit.Bukkit
 import org.bukkit.OfflinePlayer
 import org.bukkit.entity.Player
-import sn.inpr.ragebaitinator.Log.info
+import sn.inpr.ragebaitinator.Log.warn
 import sn.inpr.ragebaitinator.Main
 import sn.inpr.ragebaitinator.command.CommandManager
 import sn.inpr.ragebaitinator.utility.PlayerUtil
@@ -18,7 +18,7 @@ object PAPI {
         return if (present) {
             PlaceholderAPI.setPlaceholders(player, string)
         } else {
-            info("&6A PAPI integration method was called, but PlaceholderAPI is not present. This is a bug, please report this!")
+            warn("&6A PAPI integration method was called, but PlaceholderAPI is not present. This is a bug, please report this!")
             string
         }
     }

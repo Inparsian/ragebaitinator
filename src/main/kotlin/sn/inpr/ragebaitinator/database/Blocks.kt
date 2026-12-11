@@ -10,6 +10,7 @@ import org.bukkit.event.world.WorldLoadEvent
 import org.bukkit.inventory.BlockInventoryHolder
 import org.bukkit.util.BlockVector
 import sn.inpr.ragebaitinator.Log.info
+import sn.inpr.ragebaitinator.Log.warn
 import sn.inpr.ragebaitinator.utility.Tasks
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
@@ -314,7 +315,7 @@ object Blocks : Listener {
             } else if (!row.released && block.blockData.asString != row.original.blockData) {
                 // the world rolled back to before the troll or something else changed this block since.
                 // restoring would put a newer block in an older world, which can duplicate a container's items
-                info("&6Skipped rollback at ${row.position}: expected ${row.placed} but found ${block.type}. Original was ${row.original.blockData}")
+                warn("&6Skipped rollback at ${row.position}: expected ${row.placed} but found ${block.type}. Original was ${row.original.blockData}")
             }
             true
         }
@@ -369,14 +370,14 @@ object Blocks : Listener {
     private fun capture(block: Block): Original? = runCatching {
         Original(block.blockData.asString, if (block.state is TileState) serializeBlockEntity(block) else null)
     }.onFailure {
-        info("&cCouldn't save the block at ${Position(block)}, leaving it alone: $it")
+        warn("&cCouldn't save the block at ${Position(block)}, leaving it alone: $it")
     }.getOrNull()
 
     private fun restore(block: Block, original: Original): Boolean = runCatching {
         block.setBlockData(Bukkit.createBlockData(original.blockData), false)
         original.blockEntity?.let { placeBlockEntity(block, it) }
     }.onFailure {
-        info("&cCouldn't restore ${original.blockData} at ${Position(block)}: $it")
+        warn("&cCouldn't restore ${original.blockData} at ${Position(block)}: $it")
     }.isSuccess
 
     private fun serializeBlockEntity(block: Block): ByteArray {

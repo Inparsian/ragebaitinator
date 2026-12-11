@@ -8,6 +8,7 @@ import org.bukkit.Bukkit
 import org.bukkit.NamespacedKey
 import org.bukkit.plugin.java.JavaPlugin
 import sn.inpr.ragebaitinator.Log.info
+import sn.inpr.ragebaitinator.Log.warn
 import sn.inpr.ragebaitinator.command.CommandManager
 import sn.inpr.ragebaitinator.command.def.BaseToggleTroll
 import sn.inpr.ragebaitinator.database.Blocks
@@ -39,9 +40,8 @@ class Main : JavaPlugin() {
     }
 
     override fun onEnable() {
-        if (!TimeUtil.cpuTimeSupported) {
-            info("&6CPU time is not supported on this system, timing may be inaccurate.")
-        }
+        if (!TimeUtil.cpuTimeSupported)
+            warn("&6CPU time is not supported on this system, timing may be inaccurate.")
 
         val time: String = TimeUtil.formatNano(TimeUtil.timeTask {
             synchronized(this) {
@@ -51,7 +51,7 @@ class Main : JavaPlugin() {
                 if (SQLite.connect() != null)
                     info("&aSQLite connection established")
                 else
-                    info("&cFailed to connect to SQLite database")
+                    warn("&cFailed to connect to SQLite database")
 
                 if (PAPI.present) {
                     PAPIExpansion().register()

@@ -6,6 +6,7 @@ import org.bukkit.command.CommandSender
 import org.bukkit.command.TabCompleter
 import org.bukkit.entity.Player
 import sn.inpr.ragebaitinator.Log.info
+import sn.inpr.ragebaitinator.Log.warn
 import sn.inpr.ragebaitinator.Main.Companion.language
 import sn.inpr.ragebaitinator.command.def.*
 import sn.inpr.ragebaitinator.database.CommandHistory
@@ -48,7 +49,7 @@ object CommandManager : CommandExecutor, TabCompleter {
                 commands.add(command)
                 command.onInstantiate()
             } else {
-                info("WARNING: ${command.javaClass.name} has no CommandInfo annotation. This is a bug; please report it!")
+                warn("${command.javaClass.name} has no CommandInfo annotation. This is a bug; please report it!")
             }
         }
         refreshCaches()

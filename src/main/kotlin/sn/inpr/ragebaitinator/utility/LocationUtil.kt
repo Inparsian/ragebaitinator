@@ -2,11 +2,11 @@ package sn.inpr.ragebaitinator.utility
 
 import com.github.retrooper.packetevents.PacketEvents
 import com.github.retrooper.packetevents.manager.server.ServerVersion
-import org.bukkit.Location
-import org.bukkit.World
+import org.bukkit.*
 import org.bukkit.block.Block
 import org.bukkit.entity.Entity
 import org.bukkit.util.Vector
+import sn.inpr.ragebaitinator.Log.warn
 import sn.inpr.ragebaitinator.type.RbPlayer
 import sn.inpr.ragebaitinator.utility.MathUtil.rcos
 import sn.inpr.ragebaitinator.utility.MathUtil.rsin
@@ -36,6 +36,15 @@ object LocationUtil {
 
     fun locationRelativeYaw(entity: Entity, radians: Int, distance: Double): Location {
         return vectorRelativeYaw(entity, radians, distance).toLocation(entity.world).add(entity.location)
+    }
+
+    @Suppress("UNCHECKED_CAST")
+    fun <T : Any> World.trySetGameRule(rule: String, value: T) {
+        val gameRule = Registry.GAME_RULE.get(NamespacedKey.minecraft(rule)) as? GameRule<T>
+        if (gameRule != null)
+            setGameRule(gameRule, value)
+        else
+            warn("Couldn't find game rule $rule. This may be a bug.")
     }
 
     fun Location.randomInHollowCylinder(radius: Double, yOffset: Double = 0.0): Location {
