@@ -28,7 +28,7 @@ class Backrooms : BasePlayerWorldTroll() {
     override fun enter(sender: CommandSender, target: RbPlayer, args: Args): Placeholders {
         setTaskTimer(target, "hum", {
             val location = target.location
-            val world = PocketDimensionManager.worlds[target]
+            val world = PocketDimensionManager.dimensions.find { [world, player] -> (player == target) || (world.generator is BackroomsGenerator && player == null) }?.world
             if (world != null && location.world == world)
                 target.playSound(location, HUM, 0.25f, 0.5f)
         }, 0, HUM_PERIOD)

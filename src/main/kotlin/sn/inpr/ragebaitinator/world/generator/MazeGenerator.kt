@@ -6,10 +6,10 @@ import org.bukkit.World
 import org.bukkit.generator.WorldInfo
 import sn.inpr.ragebaitinator.Main
 import sn.inpr.ragebaitinator.utility.MathUtil
-import sn.inpr.ragebaitinator.world.PocketDimension
+import sn.inpr.ragebaitinator.world.PocketDimensionGenerator
 import java.util.*
 
-class MazeGenerator(private val pathWidth: Int, private val wallHeight: Int, private val wallThickness: Int) : PocketDimension() {
+class MazeGenerator(private val pathWidth: Int, private val wallHeight: Int, private val wallThickness: Int) : PocketDimensionGenerator() {
     override val name = "Maze"
 
     private companion object {

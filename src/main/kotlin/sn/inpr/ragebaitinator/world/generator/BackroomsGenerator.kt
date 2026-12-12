@@ -5,11 +5,11 @@ import org.bukkit.Material
 import org.bukkit.World
 import org.bukkit.generator.WorldInfo
 import sn.inpr.ragebaitinator.utility.MathUtil
-import sn.inpr.ragebaitinator.world.PocketDimension
+import sn.inpr.ragebaitinator.world.PocketDimensionGenerator
 import java.util.*
 
 /** Level 0 */
-class BackroomsGenerator(private val pathWidth: Int = 4) : PocketDimension() {
+class BackroomsGenerator(private val pathWidth: Int = 4) : PocketDimensionGenerator() {
     override val name = "Backrooms"
 
     private companion object {

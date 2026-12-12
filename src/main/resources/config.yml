@@ -12,6 +12,8 @@ commands:
     # Whether to swing entity's arms
     swingArms: true
   maze:
+    # Whether every single player should have their own world, or if they should all share the same one
+    global: false
     # The width of the path in blocks
     pathWidth: 3
     # The height of the walls in blocks
@@ -24,3 +26,6 @@ commands:
     wall: "STONE_BRICKS"
     # The material of the ceiling. This falls back to the default BARRIER if the material is invalid or not a block
     ceiling: "BARRIER"
+  backrooms:
+    # Whether every single player should have their own world, or if they should all share the same one
+    global: false

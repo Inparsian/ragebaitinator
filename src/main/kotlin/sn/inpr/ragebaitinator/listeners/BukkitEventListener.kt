@@ -13,6 +13,7 @@ import org.bukkit.event.player.*
 import sn.inpr.ragebaitinator.command.CommandManager
 import sn.inpr.ragebaitinator.command.def.CommandInfo
 import sn.inpr.ragebaitinator.command.def.RemoveReason
+import sn.inpr.ragebaitinator.database.PocketDimensions
 import sn.inpr.ragebaitinator.gui.GuiHandler
 import sn.inpr.ragebaitinator.world.PocketDimensionManager
 
@@ -128,7 +129,10 @@ object BukkitEventListener : Listener {
     }
 
     @EventHandler(priority = EventPriority.HIGHEST)
-    fun onPlayerJoin(event: PlayerJoinEvent) = interceptBukkitEvent(event)
+    fun onPlayerJoin(event: PlayerJoinEvent) {
+        PocketDimensions.restoreGamemode(event.player.uniqueId)
+        interceptBukkitEvent(event)
+    }
     @EventHandler(priority = EventPriority.HIGHEST)
     fun onPlayerQuit(event: PlayerQuitEvent) = interceptBukkitEvent(event)
     @EventHandler(priority = EventPriority.HIGHEST)
