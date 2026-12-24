@@ -52,10 +52,6 @@ tasks {
         minimizeJar = true
         archiveClassifier = ""
 
-        dependencies {
-            exclude { it.moduleGroup != "org.bstats" }
-        }
-
         relocate("org.bstats", project.group.toString())
 
         // set deployDir in ~/.gradle/gradle.properties (or pass -PdeployDir=...) to build the jar straight into a plugins folder
