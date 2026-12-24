@@ -15,6 +15,7 @@ repositories {
 dependencies {
     // everything we require
     compileOnly("org.spigotmc:spigot-api:26.1.1-R0.1-SNAPSHOT")
+    implementation("org.bstats:bstats-bukkit:3.2.1")
     implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8")
     compileOnly("com.github.retrooper:packetevents-spigot:2.14.0")
 
@@ -50,6 +51,12 @@ tasks {
     shadowJar {
         minimizeJar = true
         archiveClassifier = ""
+
+        dependencies {
+            exclude { it.moduleGroup != "org.bstats" }
+        }
+
+        relocate("org.bstats", project.group.toString())
 
         // set deployDir in ~/.gradle/gradle.properties (or pass -PdeployDir=...) to build the jar straight into a plugins folder
         providers.gradleProperty("deployDir").orNull?.let { destinationDirectory = file(it) }

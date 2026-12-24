@@ -1,3 +1,8 @@
+bstats:
+  # Whether bStats is enabled. Set this to false to opt out. Changing this requires a restart.
+  enabled: true
+  # This is the message that appears on startup when you are opted in to bStats.
+  startupWarning: true
 commands:
   help:
     pageSize: 10

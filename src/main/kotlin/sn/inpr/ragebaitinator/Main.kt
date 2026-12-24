@@ -4,6 +4,7 @@ package sn.inpr.ragebaitinator
 
 import com.github.retrooper.packetevents.PacketEvents
 import com.github.retrooper.packetevents.event.PacketListenerAbstract
+import org.bstats.bukkit.Metrics
 import org.bukkit.Bukkit
 import org.bukkit.NamespacedKey
 import org.bukkit.plugin.java.JavaPlugin
@@ -21,6 +22,8 @@ import sn.inpr.ragebaitinator.listeners.BukkitEventListener
 import sn.inpr.ragebaitinator.listeners.PacketListener
 import sn.inpr.ragebaitinator.utility.TimeUtil
 import sn.inpr.ragebaitinator.world.PocketDimensionManager
+
+private const val BSTATS_SERVICE_ID = 35304
 
 class Main : JavaPlugin() {
     companion object {
@@ -47,6 +50,13 @@ class Main : JavaPlugin() {
             synchronized(this) {
                 Bukkit.getPluginManager().registerEvents(BukkitEventListener, this)
                 Bukkit.getPluginManager().registerEvents(GuiHandler, this)
+
+                if (configuration.booleanOr("bstats.enabled", true)) {
+                    val _ = Metrics(this, BSTATS_SERVICE_ID)
+
+                    if (configuration.booleanOr("bstats.startupWarning", true))
+                        info("&6This plugin uses bStats to collect anonymous usage metrics. To opt out, set bstats.enabled to false in your config.")
+                }
 
                 if (SQLite.connect() != null)
                     info("&aSQLite connection established")
